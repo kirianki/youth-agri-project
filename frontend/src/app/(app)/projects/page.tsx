@@ -9,6 +9,7 @@ import { btnSecondary, ErrorState, PageHeader, Spinner, StatusBadge } from "../.
 export default function WorkplanPage() {
   const [tasks, setTasks] = useState<Row[]>([]);
   const [milestones, setMilestones] = useState<Row[]>([]);
+  const [workplan, setWorkplan] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -16,11 +17,12 @@ export default function WorkplanPage() {
     let cancelled = false;
     (async () => {
       try {
-        const [t, m] = await Promise.all([
+        const [t, m, w] = await Promise.all([
           listResource<Row>("/staff/tasks/", { page_size: 100 }),
           listResource<Row>("/staff/milestones/", { page_size: 100 }),
+          listResource<Row>("/staff/workplan-items/", { page_size: 100 }),
         ]);
-        if (!cancelled) { setTasks(t.results); setMilestones(m.results); }
+        if (!cancelled) { setTasks(t.results); setMilestones(m.results); setWorkplan(w.results); }
       } catch (e) {
         if (!cancelled) setError(e instanceof ApiError ? e.message : "Could not reach the Django API.");
       } finally { if (!cancelled) setLoading(false); }
@@ -41,8 +43,9 @@ export default function WorkplanPage() {
     <div>
       <PageHeader
         title="Workplan & Gantt"
-        subtitle="Tasks and milestones on one timeline. The backend has no /staff/workplan-items/ endpoint yet (design §14), so this view is built from tasks + milestones."
+        subtitle="Workplan items, tasks and milestones on one timeline (GET /staff/workplan-items/, /staff/tasks/, /staff/milestones/)."
         actions={<>
+          <Link href="/projects/workplan" className={btnSecondary}>Workplan items</Link>
           <Link href="/projects/tasks" className={btnSecondary}>Tasks</Link>
           <Link href="/projects/milestones" className={btnSecondary}>Milestones</Link>
           <Link href="/projects/risks" className={btnSecondary}>Risks</Link>
@@ -50,10 +53,20 @@ export default function WorkplanPage() {
       />
       {loading ? <Spinner /> : error ? <ErrorState message={error} /> : (
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          {tasks.length === 0 && milestones.length === 0 ? (
-            <p className="text-sm text-slate-500">No tasks or milestones yet — create them from the Tasks and Milestones pages.</p>
+          {tasks.length === 0 && milestones.length === 0 && workplan.length === 0 ? (
+            <p className="text-sm text-slate-500">No tasks, milestones or workplan items yet — create them from the Tasks, Milestones and Workplan items pages.</p>
           ) : (
             <div className="space-y-3">
+              {workplan.map((w) => (
+                <div key={String(w.id)} className="flex items-center gap-3 text-sm">
+                  <span className="w-56 shrink-0 truncate font-medium text-slate-800">▣ {String(w.title)}</span>
+                  <div className="relative h-3 flex-1 rounded bg-slate-100">
+                    <span className="absolute top-0 h-3 rounded bg-emerald-600" style={{ left: `${pct(String(w.planned_start ?? ""))}%`, width: `${Math.max(2, pct(String(w.planned_end ?? "")) - pct(String(w.planned_start ?? "")))}%` }} />
+                  </div>
+                  <span className="w-28 shrink-0 text-right text-xs text-slate-500">{fmtDate(String(w.planned_end))} · {String(w.percent_complete ?? 0)}%</span>
+                  <StatusBadge value={w.status} />
+                </div>
+              ))}
               {milestones.map((m) => (
                 <div key={String(m.id)} className="flex items-center gap-3 text-sm">
                   <span className="w-56 shrink-0 truncate font-medium text-slate-800">◆ {String(m.title)}</span>
@@ -76,7 +89,7 @@ export default function WorkplanPage() {
               ))}
             </div>
           )}
-          <p className="mt-4 text-xs text-slate-500">Bars run from the earliest due date in view to the task/milestone due date. Baselines, dependencies and critical path are design §14 items for a later iteration.</p>
+          <p className="mt-4 text-xs text-slate-500">Workplan bars run from planned start to planned end. Task bars run from the earliest due date in view to the task due date. Baselines, dependencies and critical path are design §14 items for a later iteration.</p>
         </div>
       )}
     </div>

@@ -14,8 +14,25 @@ import uuid
 
 from django.http import JsonResponse
 from django.utils import timezone
+from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from rest_framework.authentication import BaseAuthentication, get_authorization_header
 from rest_framework.exceptions import AuthenticationFailed
+
+
+class YouthTokenAuthenticationExtension(OpenApiAuthenticationExtension):
+    """Register the Youth token scheme with drf-spectacular so the
+    generated OpenAPI schema documents it (and stops warning per view)."""
+
+    target_class = "apps.accounts.authentication.YouthTokenAuthentication"
+    name = "YouthToken"
+
+    def get_security_definition(self, auto_schema):
+        return {
+            "type": "apiKey",
+            "in": "header",
+            "name": "Authorization",
+            "description": "Youth token: `Authorization: Youth <raw-token>`.",
+        }
 
 from .enums import CredentialStatus
 from .models import StaffRegionScope, YouthCredential, YouthToken

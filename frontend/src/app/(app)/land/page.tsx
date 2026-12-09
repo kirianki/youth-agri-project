@@ -7,6 +7,8 @@ export default function LandPage() {
     <div className="space-y-10">
       <ResourcePage resource={RESOURCES.parcels} />
       <ResourcePage resource={RESOURCES.leases} />
+      <ResourcePage resource={RESOURCES.plots} />
+      <ResourcePage resource={RESOURCES["plot-allocations"]} />
     </div>
   );
 }

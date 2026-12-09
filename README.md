@@ -11,7 +11,7 @@ Youth agriculture grant project system for Kenya — 3-year project benefiting a
 
 ## Status
 
-Backend is under active completion work — auth, youth token auth, M-Pesa/SMS/AI adapters and missing endpoints are being finished. See `backend/README.md` for the current gaps list. Do not use for real money or real youth reports until that work lands.
+Backend is now complete (2026-12-09, 280 tests passing) — auth, youth token auth, M-Pesa/SMS/AI adapters (mock mode) and all staff/youth endpoints are in. Frontend is updated for it (35 pages, live-verified). See `backend/README.md` for the remaining honest gaps (Docker never run here, live credentials not configured, Flutter not yet verified live). Do not use for real money until live credentials are configured.
 
 ## Quick start
 

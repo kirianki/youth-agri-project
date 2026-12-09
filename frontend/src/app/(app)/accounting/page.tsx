@@ -6,6 +6,7 @@ export default function AccountingPage() {
   return (
     <div className="space-y-10">
       <ResourcePage resource={RESOURCES.accounts} />
+      <ResourcePage resource={RESOURCES["accounting-periods"]} />
       <ResourcePage resource={RESOURCES.budgets} />
     </div>
   );

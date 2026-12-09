@@ -81,6 +81,12 @@ python manage.py runserver
 ```
 
 - API docs (OpenAPI / Swagger): http://127.0.0.1:8000/api/schema/ and `/api/docs/`
+- Committed OpenAPI snapshot: `docs/openapi.yaml` (259 paths) — regenerate
+  with `python manage.py spectacular --file docs/openapi.yaml` and review
+  the diff like code before committing. Note: 25 APIViews (login, youth
+  token/forms, webhooks, etc.) show spectacular "unable to guess
+  serializer" notices — their paths are in the schema with descriptions
+  but generic response bodies; viewset endpoints carry full schemas.
 - Admin: http://127.0.0.1:8000/admin/ — operations tool only; it never
   bypasses approvals, maker-checker, audit or scope checks.
 - Celery worker (needs Redis running): `celery -A config worker -l info`

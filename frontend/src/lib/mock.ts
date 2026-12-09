@@ -31,6 +31,14 @@ const STATUSES: Record<string, string[]> = {
   issues: ["open", "in_progress", "resolved"],
   "field-visits": ["planned", "done", "missed"],
   "harvest-lots": ["collected", "graded", "aggregated", "sold", "settled"],
+  regions: ["active"], seasons: ["planned", "active", "closed"], crops: ["active"],
+  sites: ["active"], stores: ["active"], "goods-receipts": ["received"],
+  aggregations: ["open", "sold", "closed"], sales: ["draft", "confirmed", "paid"],
+  "workplan-items": ["not_started", "in_progress", "blocked", "done"],
+  meetings: ["active"], approvals: ["pending", "approved", "rejected"],
+  "audit-logs": ["active"], "staff-users": ["active"], "payment-batches": ["draft", "approved", "sent"],
+  "accounting-periods": ["open", "closing", "closed"], projects: ["active"],
+  "season-crops": ["active"], "form-assignments": ["active"],
   "calendar-events": ["training", "planting", "distribution", "harvest", "report_due"],
 };
 
@@ -51,8 +59,13 @@ function rowFor(endpoint: string, i: number): Record<string, unknown> {
     first_name: ["Amina", "Brian", "Chebet", "David", "Faith", "George"][i % 6],
     last_name: ["Kamau", "Otieno", "Wanjiku", "Mwangi", "Achieng", "Njoroge"][i % 6],
     phone_e164: `+2547${String(10000000 + i * 137)}`,
-    status: statuses[i % statuses.length],
+    email: `demo.user${i}@example.org`,
+    county: ["Nakuru", "Kiambu", "Machakos"][i % 3],
+    season: `demo-season-${(i % 3) + 1}`,
+    crop: `demo-crop-${(i % 3) + 1}`,
+    season_crop: `demo-season-crop-${(i % 3) + 1}`,
     region: `demo-region-${(i % 3) + 1}`,
+    status: statuses[i % statuses.length],
     created_at: new Date(today.getTime() - i * 86400000).toISOString(),
     updated_at: new Date().toISOString(),
     version: 1,
@@ -97,6 +110,22 @@ export async function mockCreate<T>(endpoint: string, body: Record<string, unkno
 export async function mockPatch<T>(endpoint: string, id: string, body: Record<string, unknown>): Promise<T> {
   const existing = await mockGet<Record<string, unknown>>(endpoint, id);
   return { ...existing, ...body, version: ((existing.version as number) ?? 1) + 1 } as T;
+}
+
+/** Demo stand-in for POST action endpoints (transitions, approve, post…). */
+export async function mockAction<T>(path: string, body: Record<string, unknown> = {}): Promise<T> {
+  void path; void body;
+  return { id: "demo-action-result", status: "approved", updated_at: new Date().toISOString(), version: 2 } as T;
+}
+
+export function mockSyncHealth(): import("./api").SyncHealth {
+  return {
+    unprocessed_outbox_events: 0,
+    recent_sync_batches: [],
+    failed_payments: 0,
+    failed_payment_ids: [],
+    last_obligation_sweep_at: new Date().toISOString(),
+  };
 }
 
 export function mockPmDashboard(): PmDashboard {

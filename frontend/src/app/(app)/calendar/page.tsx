@@ -51,7 +51,8 @@ export default function CalendarPage() {
 
   return (
     <div>
-      <PageHeader title="Project calendar" subtitle="One calendar: training, planting, distribution, harvest, payments and report deadlines. Source: GET /api/v1/staff/calendar-events/." />
+      <PageHeader title="Project calendar" subtitle="One calendar: training, planting, distribution, harvest, payments and report deadlines. Source: GET /api/v1/staff/calendar-events/."
+        actions={<a href="/api/v1/staff/calendar/export.ics" className={btnSecondary} download>Download .ics</a>} />
       <div className="mb-4 flex items-center gap-2">
         <button type="button" className={btnSecondary} onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}>← Previous</button>
         <span className="min-w-40 text-center text-sm font-semibold text-slate-800">{cursor.toLocaleDateString("en-KE", { month: "long", year: "numeric" })}</span>

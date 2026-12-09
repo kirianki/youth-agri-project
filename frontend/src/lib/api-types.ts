@@ -4,6 +4,47 @@
  */
 
 export interface paths {
+    "/api/v1/auth/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /api/v1/auth/login/ — staff email+password.
+         *
+         *     Session login + JWT pair. If the user has 2FA enabled, returns
+         *     ``{"mfa_required": true, "mfa_methods": ["totp"], "mfa_token": ...}``
+         *     instead of tokens; the signed ``mfa_token`` must be exchanged at
+         *     ``mfa/verify/`` with a 6-digit TOTP code.
+         */
+        post: operations["v1_auth_login_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/auth/logout/ — session logout + refresh blacklist. */
+        post: operations["v1_auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/me/": {
         parameters: {
             query?: never;
@@ -14,6 +55,134 @@ export interface paths {
         get: operations["v1_auth_me_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/enrol/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /api/v1/auth/mfa/enrol/ — generate a TOTP secret for the caller.
+         *
+         *     Stores the secret and enables 2FA. The secret is returned once so the
+         *     user can enrol it in an authenticator app.
+         */
+        post: operations["v1_auth_mfa_enrol_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/mfa/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/auth/mfa/verify/ — exchange mfa_token + 6-digit code. */
+        post: operations["v1_auth_mfa_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/auth/refresh/ — rotate a refresh token (reuse-detected). */
+        post: operations["v1_auth_refresh_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/accounting-periods/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_accounting_periods_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_accounting_periods_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/accounting-periods/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_accounting_periods_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_accounting_periods_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_accounting_periods_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_accounting_periods_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/accounting-periods/{id}/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_accounting_periods_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/accounting-periods/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_accounting_periods_transition_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -58,6 +227,427 @@ export interface paths {
         patch: operations["v1_staff_accounts_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/accounts/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_accounts_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/aggregations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_aggregations_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_aggregations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/aggregations/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_aggregations_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_aggregations_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_aggregations_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_aggregations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/aggregations/{id}/sell/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_aggregations_sell_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/aggregations/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_aggregations_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/approvals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_approvals_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_approvals_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/approvals/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_approvals_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_approvals_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_approvals_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_approvals_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/approvals/{id}/decide/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_approvals_decide_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/approvals/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_approvals_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/assessments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_assessments_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_assessments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/assessments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_assessments_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_assessments_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_assessments_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_assessments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/assessments/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_assessments_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/attendance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_attendance_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_attendance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/attendance/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_attendance_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_attendance_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_attendance_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_attendance_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/attendance/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_attendance_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/audit-logs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Read-only: audit rows are append-only, never created/updated/deleted
+         *     through the API (POST/PUT/PATCH/DELETE return 405).
+         */
+        get: operations["v1_staff_audit_logs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/audit-logs/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Read-only: audit rows are append-only, never created/updated/deleted
+         *     through the API (POST/PUT/PATCH/DELETE return 405).
+         */
+        get: operations["v1_staff_audit_logs_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/bank-accounts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_bank_accounts_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_bank_accounts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/bank-accounts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_bank_accounts_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_bank_accounts_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_bank_accounts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_bank_accounts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/bank-accounts/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_bank_accounts_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/budget-lines/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_budget_lines_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_budget_lines_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/budget-lines/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_budget_lines_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_budget_lines_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_budget_lines_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_budget_lines_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/budget-lines/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_budget_lines_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/budgets/": {
         parameters: {
             query?: never;
@@ -94,6 +684,23 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_budgets_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/budgets/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_budgets_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/calendar/": {
@@ -151,6 +758,40 @@ export interface paths {
         patch: operations["v1_staff_calendar_events_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/calendar-events/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_calendar_events_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/calendar/export.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /staff/calendar/export.ics — text/calendar built from CalendarEvent rows. */
+        get: operations["v1_staff_calendar_export.ics_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/config-settings/": {
         parameters: {
             query?: never;
@@ -187,6 +828,23 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_config_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/config-settings/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_config_settings_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/config-versions/": {
@@ -227,6 +885,277 @@ export interface paths {
         patch: operations["v1_staff_config_versions_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/config-versions/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_config_versions_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/config-versions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_config_versions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/config/effective/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /staff/config/effective/?key=&region=&season_crop=&group= */
+        get: operations["v1_staff_config_effective_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/consents/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_consents_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_consents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/consents/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_consents_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_consents_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_consents_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_consents_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/consents/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_consents_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/consultations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_consultations_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_consultations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/consultations/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_consultations_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_consultations_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_consultations_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_consultations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/consultations/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_consultations_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/crop-calendar-entries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_crop_calendar_entries_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_crop_calendar_entries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/crop-calendar-entries/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_crop_calendar_entries_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_crop_calendar_entries_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_crop_calendar_entries_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_crop_calendar_entries_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/crop-calendar-entries/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_crop_calendar_entries_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/crops/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_crops_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_crops_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/crops/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_crops_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_crops_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_crops_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_crops_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/crops/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_crops_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/dashboard/pm/": {
         parameters: {
             query?: never;
@@ -235,6 +1164,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["v1_staff_dashboard_pm_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/dashboard/region/{region_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_staff_dashboard_region_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -281,6 +1226,198 @@ export interface paths {
         patch: operations["v1_staff_distributions_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/distributions/{id}/acknowledge/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_distributions_acknowledge_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/distributions/{id}/gates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_distributions_gates_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/distributions/{id}/issue/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_distributions_issue_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/distributions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_distributions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/documents/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/list/detail only: documents are versioned and supersede. */
+        get: operations["v1_staff_documents_list"];
+        put?: never;
+        /** @description Create/list/detail only: documents are versioned and supersede. */
+        post: operations["v1_staff_documents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/documents/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/list/detail only: documents are versioned and supersede. */
+        get: operations["v1_staff_documents_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/documents/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/list/detail only: documents are versioned and supersede. */
+        post: operations["v1_staff_documents_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/eligibility-checks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_eligibility_checks_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_eligibility_checks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/eligibility-checks/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_eligibility_checks_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_eligibility_checks_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_eligibility_checks_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_eligibility_checks_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/eligibility-checks/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_eligibility_checks_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/eligibility-checks/run/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_eligibility_checks_run_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/field-visits/": {
         parameters: {
             query?: never;
@@ -317,6 +1454,78 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_field_visits_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/field-visits/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_field_visits_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/form-assignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_form_assignments_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_form_assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/form-assignments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_form_assignments_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_form_assignments_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_form_assignments_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_form_assignments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/form-assignments/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_form_assignments_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/form-definitions/": {
@@ -357,6 +1566,260 @@ export interface paths {
         patch: operations["v1_staff_form_definitions_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/form-definitions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_form_definitions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/form-versions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_form_versions_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_form_versions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/form-versions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_form_versions_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_form_versions_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_form_versions_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_form_versions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/form-versions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_form_versions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/funds/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_funds_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_funds_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/funds/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_funds_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_funds_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_funds_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_funds_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/funds/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_funds_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/goods-receipts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_goods_receipts_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_goods_receipts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/goods-receipts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_goods_receipts_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_goods_receipts_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_goods_receipts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_goods_receipts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/goods-receipts/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_goods_receipts_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/group-memberships/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_group_memberships_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_group_memberships_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/group-memberships/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_group_memberships_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_group_memberships_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_group_memberships_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_group_memberships_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/group-memberships/{id}/remove/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_group_memberships_remove_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/group-memberships/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_group_memberships_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/groups/": {
         parameters: {
             query?: never;
@@ -393,6 +1856,78 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_groups_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/groups/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_groups_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/growth-stages/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_growth_stages_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_growth_stages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/growth-stages/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_growth_stages_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_growth_stages_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_growth_stages_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_growth_stages_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/growth-stages/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_growth_stages_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/harvest-lots/": {
@@ -433,6 +1968,95 @@ export interface paths {
         patch: operations["v1_staff_harvest_lots_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/harvest-lots/{id}/grade/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_harvest_lots_grade_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/harvest-lots/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_harvest_lots_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/indicators/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_indicators_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_indicators_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/indicators/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_indicators_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_indicators_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_indicators_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_indicators_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/indicators/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_indicators_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/input-items/": {
         parameters: {
             query?: never;
@@ -469,6 +2093,78 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_input_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/input-items/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_input_items_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/interventions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_interventions_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_interventions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/interventions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_interventions_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_interventions_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_interventions_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_interventions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/interventions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_interventions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/issues/": {
@@ -509,6 +2205,57 @@ export interface paths {
         patch: operations["v1_staff_issues_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/issues/{id}/escalate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_issues_escalate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/issues/{id}/resolve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_issues_resolve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/issues/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_issues_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/journals/": {
         parameters: {
             query?: never;
@@ -545,6 +2292,57 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_journals_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/journals/{id}/post/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_journals_post_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/journals/{id}/reverse/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_journals_reverse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/journals/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_journals_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/leases/": {
@@ -585,6 +2383,133 @@ export interface paths {
         patch: operations["v1_staff_leases_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/leases/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_leases_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/meetings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_meetings_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_meetings_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/meetings/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_meetings_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_meetings_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_meetings_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_meetings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/meetings/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_meetings_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/message-templates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_message_templates_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_message_templates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/message-templates/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_message_templates_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_message_templates_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_message_templates_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_message_templates_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/message-templates/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_message_templates_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/milestones/": {
         parameters: {
             query?: never;
@@ -621,6 +2546,78 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_milestones_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/milestones/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_milestones_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/notifications/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_notifications_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_notifications_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/notifications/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_notifications_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_notifications_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_notifications_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_notifications_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/notifications/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_notifications_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/obligations/": {
@@ -661,6 +2658,57 @@ export interface paths {
         patch: operations["v1_staff_obligations_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/obligations/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_obligations_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/obligations/generate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_obligations_generate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/obligations/summary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_obligations_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/parcels/": {
         parameters: {
             query?: never;
@@ -697,6 +2745,23 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_parcels_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/parcels/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_parcels_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/parties/": {
@@ -737,6 +2802,78 @@ export interface paths {
         patch: operations["v1_staff_parties_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/parties/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_parties_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-batches/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_payment_batches_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payment_batches_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-batches/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_payment_batches_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_payment_batches_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_payment_batches_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_payment_batches_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/payment-batches/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payment_batches_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/payments/": {
         parameters: {
             query?: never;
@@ -773,6 +2910,91 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_payments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/payments/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payments_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payments/{id}/reverse/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payments_reverse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payments/{id}/send/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payments_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payments/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payments_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payments/batch/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_payments_batch_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/plot-allocations/": {
@@ -813,6 +3035,23 @@ export interface paths {
         patch: operations["v1_staff_plot_allocations_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/plot-allocations/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_plot_allocations_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/plots/": {
         parameters: {
             query?: never;
@@ -849,6 +3088,78 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_plots_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/plots/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_plots_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/projects/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_projects_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_projects_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/projects/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_projects_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_projects_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_projects_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_projects_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/projects/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_projects_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/purchase-orders/": {
@@ -889,6 +3200,133 @@ export interface paths {
         patch: operations["v1_staff_purchase_orders_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/purchase-orders/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_purchase_orders_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/purchase-requests/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_purchase_requests_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_purchase_requests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/purchase-requests/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_purchase_requests_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_purchase_requests_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_purchase_requests_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_purchase_requests_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/purchase-requests/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_purchase_requests_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/regions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_regions_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_regions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/regions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_regions_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_regions_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_regions_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_regions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/regions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_regions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/report-drafts/": {
         parameters: {
             query?: never;
@@ -925,6 +3363,74 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_report_drafts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/report-drafts/{id}/send/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_report_drafts_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/report-drafts/{id}/sign-off/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_report_drafts_sign_off_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/report-drafts/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_report_drafts_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/report-drafts/generate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Compute + lock figures, then draft narrative (AI, narrative-only). */
+        post: operations["v1_staff_report_drafts_generate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/risks/": {
@@ -965,6 +3471,205 @@ export interface paths {
         patch: operations["v1_staff_risks_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/risks/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_risks_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/sales/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_sales_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_sales_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/sales/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_sales_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_sales_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_sales_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_sales_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/sales/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_sales_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/season-crops/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_season_crops_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_season_crops_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/season-crops/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_season_crops_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_season_crops_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_season_crops_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_season_crops_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/season-crops/{id}/expand_calendar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_season_crops_expand_calendar_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/season-crops/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_season_crops_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/seasons/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_seasons_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_seasons_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/seasons/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_seasons_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_seasons_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_seasons_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_seasons_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/seasons/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_seasons_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/settlements/": {
         parameters: {
             query?: never;
@@ -1001,6 +3706,366 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_settlements_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/settlements/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_settlements_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/settlements/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_settlements_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/settlements/compute/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_settlements_compute_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/sites/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_sites_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_sites_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/sites/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_sites_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_sites_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_sites_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_sites_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/sites/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_sites_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/staff-users/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        get: operations["v1_staff_staff_users_list"];
+        put?: never;
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        post: operations["v1_staff_staff_users_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/staff-users/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        get: operations["v1_staff_staff_users_retrieve"];
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        put: operations["v1_staff_staff_users_update"];
+        post?: never;
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        delete: operations["v1_staff_staff_users_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        patch: operations["v1_staff_staff_users_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/staff-users/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Tightened staff-user admin: the base viewset is open to any staff
+         *     member; this one is superuser / manage-users only (403 otherwise).
+         */
+        post: operations["v1_staff_staff_users_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/statement-lines/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_statement_lines_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_statement_lines_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/statement-lines/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_statement_lines_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_statement_lines_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_statement_lines_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_statement_lines_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/statement-lines/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_statement_lines_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/stores/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_stores_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_stores_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/stores/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_stores_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_stores_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_stores_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_stores_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/stores/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_stores_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submission-answers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_submission_answers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submission-answers/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_submission_answers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submission-media/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_submission_media_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submission-media/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_submission_media_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/submissions/": {
@@ -1041,6 +4106,77 @@ export interface paths {
         patch: operations["v1_staff_submissions_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/submissions/{id}/accept/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_submissions_accept_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submissions/{id}/query/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_submissions_query_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/submissions/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_submissions_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/sync-health/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /staff/sync-health/: outbox backlog, recent sync batches,
+         *     failed payments, last obligation-sweep time.
+         */
+        get: operations["v1_staff_sync_health_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/tasks/": {
         parameters: {
             query?: never;
@@ -1077,6 +4213,23 @@ export interface paths {
         head?: never;
         /** @description Thin viewset: auth + scope, business rules live in services. */
         patch: operations["v1_staff_tasks_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/tasks/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_tasks_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/staff/training-events/": {
@@ -1117,6 +4270,95 @@ export interface paths {
         patch: operations["v1_staff_training_events_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/training-events/{id}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_training_events_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/training-events/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_training_events_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/workplan-items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_workplan_items_list"];
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_workplan_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/workplan-items/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        get: operations["v1_staff_workplan_items_retrieve"];
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        put: operations["v1_staff_workplan_items_update"];
+        post?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        delete: operations["v1_staff_workplan_items_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        patch: operations["v1_staff_workplan_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/staff/workplan-items/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_workplan_items_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/youths/": {
         parameters: {
             query?: never;
@@ -1155,6 +4397,288 @@ export interface paths {
         patch: operations["v1_staff_youths_partial_update"];
         trace?: never;
     };
+    "/api/v1/staff/youths/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Thin viewset: auth + scope, business rules live in services. */
+        post: operations["v1_staff_youths_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/mpesa/b2c-result/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_webhooks_mpesa_b2c_result_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/mpesa/timeout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_webhooks_mpesa_timeout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/mpesa/transactions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_webhooks_mpesa_transactions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/mpesa/transactions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_webhooks_mpesa_transactions_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/sms/delivery/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Delivery receipt from the SMS provider: update Notification by ref. */
+        post: operations["v1_webhooks_sms_delivery_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/ussd/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Minimal USSD gateway endpoint.
+         *
+         *     Expects form fields ``sessionId``, ``phoneNumber``, ``text`` (the
+         *     *-separated path). Returns a plain-text ``CON``/``END`` menu, per the
+         *     Africa's Talking-style contract most Kenyan aggregators use.
+         */
+        post: operations["v1_webhooks_ussd_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/auth/logout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description POST /api/v1/youth/auth/logout/ — revoke the calling youth token. */
+        post: operations["v1_youth_auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/auth/token/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /api/v1/youth/auth/token/ — username + PIN + device_uuid.
+         *
+         *     Returns the raw token exactly once (only its sha256 hash is stored).
+         */
+        post: operations["v1_youth_auth_token_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/config/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description GET /youth/config/ — own reference data for the offline app.
+         *
+         *     Own plot allocation(s), group members (for the submitted-by picker),
+         *     choice lists, a reference-version stamp, and the reporting config
+         *     values that apply to this credential. No staff data, and no finances
+         *     beyond the credential's own settlement summary.
+         */
+        get: operations["v1_youth_config_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/forms/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /youth/forms/ — assigned published form versions, own scope only. */
+        get: operations["v1_youth_forms_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /youth/me/ — own credential summary, nothing else. */
+        get: operations["v1_youth_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/media/{media_id}/complete/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /youth/media/{id}/complete/ — chunked-upload flow: mark done.
+         *
+         *     Marks a pending media row complete with the supplied sha256, then runs
+         *     the same completion check as the direct upload (submission
+         *     ``received_media_pending`` -> ``received``, obligation -> ``submitted``
+         *     once all required photos are complete).
+         */
+        post: operations["v1_youth_media_complete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/media/init/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /youth/media/init/ — chunked-upload flow: reserve a pending row.
+         *
+         *     Lightweight alias for the Flutter chunked-upload flow: creates a
+         *     pending :class:`SubmissionMedia` row. The direct multipart upload at
+         *     ``POST /youth/submissions/{id}/media/`` is the primary path; this
+         *     endpoint only reserves the row, and ``complete`` below marks it done.
+         */
+        post: operations["v1_youth_media_init_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/obligations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET /youth/obligations/ — own obligations, ?status=&due_before=&due_after=. */
+        get: operations["v1_youth_obligations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/youth/submissions/": {
         parameters: {
             query?: never;
@@ -1162,11 +4686,79 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Thin viewset: auth + scope, business rules live in services. */
-        get: operations["v1_youth_submissions_list"];
+        /**
+         * @description GET /youth/submissions/ (?since=) and POST /youth/submissions/.
+         *
+         *     POST requires an ``Idempotency-Key`` header. The client UUID is the
+         *     submission id: the same UUID + same payload hash returns 200 with the
+         *     existing submission; the same UUID + a different hash returns 409.
+         *     Answers are re-validated server-side against the form schema.
+         */
+        get: operations["v1_youth_submissions_retrieve"];
         put?: never;
-        /** @description Thin viewset: auth + scope, business rules live in services. */
+        /**
+         * @description GET /youth/submissions/ (?since=) and POST /youth/submissions/.
+         *
+         *     POST requires an ``Idempotency-Key`` header. The client UUID is the
+         *     submission id: the same UUID + same payload hash returns 200 with the
+         *     existing submission; the same UUID + a different hash returns 409.
+         *     Answers are re-validated server-side against the form schema.
+         */
         post: operations["v1_youth_submissions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/submissions/{submission_id}/media/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /youth/submissions/{id}/media/ — direct multipart photo upload.
+         *
+         *     This is the primary media path. Validates content type (jpeg/png/webp)
+         *     and a 10 MB size limit, computes sha256, and stores the file with
+         *     Django's default storage under ``youth_media/<submission>/`` (an
+         *     object-storage key when S3 is configured as the default storage).
+         *     Idempotent on (submission, question_key, sha256): re-uploading the same
+         *     file returns the existing row. When all required photos are complete,
+         *     the submission moves ``received_media_pending`` -> ``received`` and its
+         *     obligation -> ``submitted``.
+         */
+        post: operations["v1_youth_submissions_media_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/youth/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST /youth/sync/ — submit one offline batch of submissions.
+         *
+         *     Body: ``{"device_uuid": "<uuid>", "items": [<submission payload>, ...]}``.
+         *     Every item is validated and either accepted or rejected with a
+         *     plain-language reason; nothing is silently dropped. The response is
+         *     200 with accepted/rejected lists and a recorded ``SyncBatch`` id, even
+         *     when some items are rejected — a rejected item is a per-item outcome,
+         *     not a failed request.
+         */
+        post: operations["v1_youth_sync_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1177,6 +4769,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `project` - Project
+         *     * `finance` - Finance
+         *     * `restricted` - Restricted
+         * @enum {string}
+         */
+        AccessScopeEnum: "project" | "finance" | "restricted";
         Account: {
             /** Format: uuid */
             readonly id: string;
@@ -1209,6 +4808,37 @@ export interface components {
          * @enum {string}
          */
         AccountTypeEnum: "asset" | "liability" | "equity" | "income" | "expense";
+        AccountingPeriod: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: int64 */
+            year: number;
+            /** Format: int64 */
+            month: number;
+            status?: components["schemas"]["AccountingPeriodStatusEnum"];
+            /** Format: date-time */
+            closed_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            closed_by?: number | null;
+        };
+        /**
+         * @description * `open` - Open
+         *     * `closing` - Closing
+         *     * `closed` - Closed
+         * @enum {string}
+         */
+        AccountingPeriodStatusEnum: "open" | "closing" | "closed";
         /**
          * @description * `signature` - Signature
          *     * `pin` - PIN
@@ -1216,6 +4846,169 @@ export interface components {
          * @enum {string}
          */
         AcknowledgementMethodEnum: "signature" | "pin" | "photo";
+        /**
+         * @description * `staff` - Staff
+         *     * `youth_credential` - Youth credential
+         *     * `system` - System
+         * @enum {string}
+         */
+        ActorTypeEnum: "staff" | "youth_credential" | "system";
+        Aggregation: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code: string;
+            /** Format: decimal */
+            total_net_weight_kg?: string;
+            status?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season_crop: string;
+            /** Format: uuid */
+            region: string;
+        };
+        ApprovalRequest: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            subject_type: string;
+            subject_id: string;
+            action: string;
+            payload?: unknown;
+            /** Format: date-time */
+            readonly requested_at: string;
+            status?: components["schemas"]["ApprovalRequestStatusEnum"];
+            /** Format: date-time */
+            decided_at?: string | null;
+            decision_reason?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            requested_by: number;
+            decided_by?: number | null;
+        };
+        /**
+         * @description * `pending` - Pending
+         *     * `approved` - Approved
+         *     * `rejected` - Rejected
+         *     * `expired` - Expired
+         * @enum {string}
+         */
+        ApprovalRequestStatusEnum: "pending" | "approved" | "rejected" | "expired";
+        Assessment: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: decimal */
+            score?: string | null;
+            result?: components["schemas"]["AssessmentResultEnum"];
+            /** Format: date */
+            readonly assessed_on: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            event?: string | null;
+            /** Format: uuid */
+            youth: string;
+            assessor: number;
+        };
+        /**
+         * @description * `pass` - Pass
+         *     * `fail` - Fail
+         *     * `not_assessed` - Not assessed
+         * @enum {string}
+         */
+        AssessmentResultEnum: "pass" | "fail" | "not_assessed";
+        Attendance: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            present?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            event: string;
+            /** Format: uuid */
+            youth?: string | null;
+            staff?: number | null;
+            /** Format: uuid */
+            party?: string | null;
+            recorded_by: number;
+        };
+        AuditLog: {
+            /** Format: uuid */
+            readonly id: string;
+            actor_type: components["schemas"]["ActorTypeEnum"];
+            actor_id: string;
+            action: string;
+            entity_type: string;
+            entity_id: string;
+            before?: unknown;
+            after?: unknown;
+            reason?: string;
+            ip?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: uuid */
+            device?: string | null;
+        };
+        BankAccount: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            kind: components["schemas"]["KindEnum"];
+            account_last4?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            gl_account: string;
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         Budget: {
@@ -1240,6 +5033,36 @@ export interface components {
             /** Format: uuid */
             season?: string | null;
             approved_by?: number | null;
+        };
+        BudgetLine: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            period_start: string;
+            /** Format: date */
+            period_end: string;
+            /** Format: decimal */
+            amount: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            budget: string;
+            /** Format: uuid */
+            account?: string | null;
+            /** Format: uuid */
+            activity?: string | null;
+            /** Format: uuid */
+            region?: string | null;
         };
         /**
          * @description * `draft` - Draft
@@ -1279,14 +5102,6 @@ export interface components {
             region?: string | null;
             owner?: number | null;
         };
-        /**
-         * @description * `app` - App
-         *     * `ussd` - USSD
-         *     * `sms` - SMS
-         *     * `staff_web` - Staff web
-         * @enum {string}
-         */
-        ChannelEnum: "app" | "ussd" | "sms" | "staff_web";
         ConfigSetting: {
             /** Format: uuid */
             readonly id: string;
@@ -1320,7 +5135,7 @@ export interface components {
             is_deleted?: boolean;
             /** Format: date-time */
             deleted_at?: string | null;
-            scope_type?: components["schemas"]["ScopeTypeEnum"];
+            scope_type?: components["schemas"]["ConfigVersionScopeTypeEnum"];
             value: unknown;
             /** Format: date */
             effective_from: string;
@@ -1344,6 +5159,14 @@ export interface components {
             approved_by?: number | null;
         };
         /**
+         * @description * `project` - Project
+         *     * `region` - Region
+         *     * `season_crop` - Season/Crop
+         *     * `group` - Group
+         * @enum {string}
+         */
+        ConfigVersionScopeTypeEnum: "project" | "region" | "season_crop" | "group";
+        /**
          * @description * `draft` - Draft
          *     * `pending_approval` - Pending approval
          *     * `approved` - Approved
@@ -1352,6 +5175,174 @@ export interface components {
          * @enum {string}
          */
         ConfigVersionStatusEnum: "draft" | "pending_approval" | "approved" | "superseded" | "rejected";
+        Consent: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            consent_type: components["schemas"]["ConsentTypeEnum"];
+            given?: boolean;
+            /** Format: date-time */
+            given_at?: string | null;
+            method?: components["schemas"]["ConsentMethodEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: date-time */
+            withdrawn_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            youth: string;
+            /** Format: uuid */
+            document?: string | null;
+        };
+        /**
+         * @description * `signed_form` - Signed form
+         *     * `in_app` - In app
+         *     * `witnessed` - Witnessed
+         * @enum {string}
+         */
+        ConsentMethodEnum: "signed_form" | "in_app" | "witnessed";
+        /**
+         * @description * `participation` - Participation
+         *     * `data_processing` - Data processing
+         *     * `photo` - Photo
+         *     * `messaging` - Messaging
+         * @enum {string}
+         */
+        ConsentTypeEnum: "participation" | "data_processing" | "photo" | "messaging";
+        ConsultationEvent: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title: string;
+            /** Format: date */
+            held_on: string;
+            venue?: string;
+            /** Format: int64 */
+            attendance_count?: number;
+            summary?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region: string;
+            /** Format: uuid */
+            facilitator?: string | null;
+        };
+        Crop: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            code: string;
+            unit?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+        };
+        CropCalendarEntry: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            expected_start: string;
+            /** Format: date */
+            expected_end: string;
+            guidance_text_en?: string;
+            guidance_text_sw?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season_crop: string;
+            /** Format: uuid */
+            growth_stage: string;
+        };
+        Document: {
+            /** Format: uuid */
+            readonly id: string;
+            title: string;
+            category?: string;
+            file?: string;
+            /** Format: int64 */
+            version_no?: number;
+            related_type?: string;
+            related_id?: string;
+            access_scope?: components["schemas"]["AccessScopeEnum"];
+            /** Format: date */
+            retention_until?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: uuid */
+            supersedes?: string | null;
+            /** Format: uuid */
+            region?: string | null;
+            uploaded_by: number;
+        };
+        EligibilityCheck: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            criterion_key: string;
+            result: components["schemas"]["EligibilityCheckResultEnum"];
+            evidence_note?: string;
+            /** Format: date-time */
+            readonly checked_at: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            youth: string;
+            checked_by: number;
+            waiver_approved_by?: number | null;
+        };
+        /**
+         * @description * `pass` - Pass
+         *     * `fail` - Fail
+         *     * `waived` - Waived
+         * @enum {string}
+         */
+        EligibilityCheckResultEnum: "pass" | "fail" | "waived";
         /**
          * @description * `training` - Training
          *     * `planting` - Planting
@@ -1410,6 +5401,47 @@ export interface components {
          * @enum {string}
          */
         FieldVisitStatusEnum: "planned" | "done" | "missed" | "cancelled";
+        FormAssignment: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            scope_type: components["schemas"]["FormAssignmentScopeTypeEnum"];
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on?: string | null;
+            schedule_rule?: unknown;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            form_version: string;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            season_crop?: string | null;
+            /** Format: uuid */
+            group?: string | null;
+            /** Format: uuid */
+            youth?: string | null;
+        };
+        /**
+         * @description * `region` - Region
+         *     * `season_crop` - Season/Crop
+         *     * `group` - Group
+         *     * `youth` - Youth
+         * @enum {string}
+         */
+        FormAssignmentScopeTypeEnum: "region" | "season_crop" | "group" | "youth";
         FormDefinition: {
             /** Format: uuid */
             readonly id: string;
@@ -1431,6 +5463,87 @@ export interface components {
             created_by?: number | null;
             updated_by?: number | null;
             deleted_by?: number | null;
+        };
+        FormVersion: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: int64 */
+            version_no: number;
+            schema?: unknown;
+            status?: components["schemas"]["FormVersionStatusEnum"];
+            /** Format: date-time */
+            published_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            definition: string;
+            published_by?: number | null;
+        };
+        /**
+         * @description * `draft` - Draft
+         *     * `published` - Published
+         *     * `retired` - Retired
+         * @enum {string}
+         */
+        FormVersionStatusEnum: "draft" | "published" | "retired";
+        Fund: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            code: string;
+            /** Format: date */
+            starts_on?: string | null;
+            /** Format: date */
+            ends_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            donor?: string | null;
+        };
+        GoodsReceipt: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            readonly received_on: string;
+            delivery_note_ref?: string;
+            status?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            order: string;
+            /** Format: uuid */
+            store: string;
+            received_by: number;
         };
         Group: {
             /** Format: uuid */
@@ -1461,6 +5574,32 @@ export interface components {
             /** Format: uuid */
             region: string;
         };
+        GroupMembership: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** @default member */
+            role: components["schemas"]["RoleEnum"];
+            /** Format: date */
+            readonly joined_on: string;
+            /** Format: date */
+            left_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            group: string;
+            /** Format: uuid */
+            youth: string;
+        };
         /**
          * @description * `forming` - Forming
          *     * `active` - Active
@@ -1469,6 +5608,29 @@ export interface components {
          * @enum {string}
          */
         GroupStatusEnum: "forming" | "active" | "suspended" | "closed";
+        GrowthStage: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            /** Format: int64 */
+            sequence: number;
+            /** Format: int64 */
+            typical_days_from_planting?: number | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            crop: string;
+        };
         HarvestLot: {
             /** Format: uuid */
             readonly id: string;
@@ -1516,6 +5678,30 @@ export interface components {
          * @enum {string}
          */
         HarvestLotStatusEnum: "collected" | "graded" | "aggregated" | "sold" | "settled" | "rejected";
+        Indicator: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code: string;
+            name: string;
+            definition?: string;
+            unit?: string;
+            source_query_key: string;
+            /** Format: decimal */
+            target_value?: string | null;
+            disaggregation?: unknown;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+        };
         InputDistribution: {
             /** Format: uuid */
             readonly id: string;
@@ -1602,6 +5788,32 @@ export interface components {
          * @enum {string}
          */
         InputItemCategoryEnum: "seed" | "fertiliser" | "pesticide" | "tool" | "other";
+        Intervention: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            action_taken: string;
+            /** Format: date-time */
+            readonly done_at: string;
+            /** Format: decimal */
+            cost?: string | null;
+            /** Format: date */
+            follow_up_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            issue?: string | null;
+            done_by: number;
+        };
         Issue: {
             /** Format: uuid */
             readonly id: string;
@@ -1686,6 +5898,14 @@ export interface components {
          * @enum {string}
          */
         JournalEntryStatusEnum: "draft" | "posted" | "reversed";
+        /**
+         * @description * `bank` - Bank
+         *     * `mpesa_till` - M-Pesa till
+         *     * `mpesa_paybill` - M-Pesa paybill
+         *     * `cash` - Cash
+         * @enum {string}
+         */
+        KindEnum: "bank" | "mpesa_till" | "mpesa_paybill" | "cash";
         Lease: {
             /** Format: uuid */
             readonly id: string;
@@ -1740,12 +5960,56 @@ export interface components {
          */
         LeaseStatusEnum: "identified" | "negotiated" | "approved" | "signed" | "active" | "expired" | "terminated";
         /**
-         * @description * `mpesa_b2c` - M-Pesa B2C
-         *     * `bank` - Bank
-         *     * `cash` - Cash
+         * @description * `unmatched` - Unmatched
+         *     * `auto_matched` - Auto matched
+         *     * `manual_matched` - Manual matched
+         *     * `ignored` - Ignored
          * @enum {string}
          */
-        MethodEnum: "mpesa_b2c" | "bank" | "cash";
+        MatchStatusEnum: "unmatched" | "auto_matched" | "manual_matched" | "ignored";
+        Meeting: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title: string;
+            /** Format: date-time */
+            held_at: string;
+            attendees?: unknown;
+            agenda?: string;
+            minutes?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            chair: number;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            document?: string | null;
+        };
+        MessageTemplate: {
+            /** Format: uuid */
+            readonly id: string;
+            key: string;
+            channel: components["schemas"]["MessageTemplateChannelEnum"];
+            body_en: string;
+            body_sw?: string;
+            variables?: unknown;
+        };
+        /**
+         * @description * `sms` - SMS
+         *     * `ussd` - USSD
+         *     * `email` - Email
+         * @enum {string}
+         */
+        MessageTemplateChannelEnum: "sms" | "ussd" | "email";
         Milestone: {
             /** Format: uuid */
             readonly id: string;
@@ -1782,6 +6046,45 @@ export interface components {
          * @enum {string}
          */
         MilestoneStatusEnum: "upcoming" | "achieved" | "missed";
+        Notification: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly template: string | null;
+            /** @default  */
+            readonly recipient_type: string;
+            /** @default  */
+            readonly recipient_id: string;
+            readonly phone_last4: string;
+            readonly channel: components["schemas"]["NotificationChannelEnum"];
+            readonly body: string;
+            readonly status: components["schemas"]["NotificationStatusEnum"];
+            readonly provider_ref: string;
+            /** Format: date-time */
+            readonly sent_at: string | null;
+            /** @default  */
+            readonly related_type: string;
+            /** @default  */
+            readonly related_id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `sms` - SMS
+         *     * `ussd` - USSD
+         *     * `email` - Email
+         *     * `in_app` - In-app
+         * @enum {string}
+         */
+        NotificationChannelEnum: "sms" | "ussd" | "email" | "in_app";
+        /**
+         * @description * `queued` - Queued
+         *     * `sent` - Sent
+         *     * `delivered` - Delivered
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        NotificationStatusEnum: "queued" | "sent" | "delivered" | "failed";
         PaginatedAccountList: {
             /** @example 123 */
             count: number;
@@ -1796,6 +6099,126 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Account"][];
+        };
+        PaginatedAccountingPeriodList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["AccountingPeriod"][];
+        };
+        PaginatedAggregationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Aggregation"][];
+        };
+        PaginatedApprovalRequestList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ApprovalRequest"][];
+        };
+        PaginatedAssessmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Assessment"][];
+        };
+        PaginatedAttendanceList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Attendance"][];
+        };
+        PaginatedAuditLogList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["AuditLog"][];
+        };
+        PaginatedBankAccountList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["BankAccount"][];
+        };
+        PaginatedBudgetLineList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["BudgetLine"][];
         };
         PaginatedBudgetList: {
             /** @example 123 */
@@ -1857,6 +6280,96 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ConfigVersion"][];
         };
+        PaginatedConsentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Consent"][];
+        };
+        PaginatedConsultationEventList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ConsultationEvent"][];
+        };
+        PaginatedCropCalendarEntryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CropCalendarEntry"][];
+        };
+        PaginatedCropList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Crop"][];
+        };
+        PaginatedDocumentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Document"][];
+        };
+        PaginatedEligibilityCheckList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["EligibilityCheck"][];
+        };
         PaginatedFieldVisitList: {
             /** @example 123 */
             count: number;
@@ -1871,6 +6384,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["FieldVisit"][];
+        };
+        PaginatedFormAssignmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["FormAssignment"][];
         };
         PaginatedFormDefinitionList: {
             /** @example 123 */
@@ -1887,6 +6415,51 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["FormDefinition"][];
         };
+        PaginatedFormVersionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["FormVersion"][];
+        };
+        PaginatedFundList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Fund"][];
+        };
+        PaginatedGoodsReceiptList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["GoodsReceipt"][];
+        };
         PaginatedGroupList: {
             /** @example 123 */
             count: number;
@@ -1902,6 +6475,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Group"][];
         };
+        PaginatedGroupMembershipList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["GroupMembership"][];
+        };
+        PaginatedGrowthStageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["GrowthStage"][];
+        };
         PaginatedHarvestLotList: {
             /** @example 123 */
             count: number;
@@ -1916,6 +6519,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["HarvestLot"][];
+        };
+        PaginatedIndicatorList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Indicator"][];
         };
         PaginatedInputDistributionList: {
             /** @example 123 */
@@ -1946,6 +6564,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["InputItem"][];
+        };
+        PaginatedInterventionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Intervention"][];
         };
         PaginatedIssueList: {
             /** @example 123 */
@@ -1992,6 +6625,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Lease"][];
         };
+        PaginatedMeetingList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Meeting"][];
+        };
+        PaginatedMessageTemplateList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["MessageTemplate"][];
+        };
         PaginatedMilestoneList: {
             /** @example 123 */
             count: number;
@@ -2007,6 +6670,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Milestone"][];
         };
+        PaginatedNotificationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Notification"][];
+        };
         PaginatedParcelList: {
             /** @example 123 */
             count: number;
@@ -2021,6 +6699,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Parcel"][];
+        };
+        PaginatedPaymentBatchList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["PaymentBatch"][];
         };
         PaginatedPaymentInstructionList: {
             /** @example 123 */
@@ -2067,6 +6760,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Plot"][];
         };
+        PaginatedProjectList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Project"][];
+        };
         PaginatedPurchaseOrderList: {
             /** @example 123 */
             count: number;
@@ -2081,6 +6789,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["PurchaseOrder"][];
+        };
+        PaginatedPurchaseRequestList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["PurchaseRequest"][];
+        };
+        PaginatedRegionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Region"][];
         };
         PaginatedRegisterPartyList: {
             /** @example 123 */
@@ -2142,6 +6880,51 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Risk"][];
         };
+        PaginatedSaleList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Sale"][];
+        };
+        PaginatedSeasonCropList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["SeasonCrop"][];
+        };
+        PaginatedSeasonList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Season"][];
+        };
         PaginatedSettlementList: {
             /** @example 123 */
             count: number;
@@ -2157,6 +6940,81 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Settlement"][];
         };
+        PaginatedSiteList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Site"][];
+        };
+        PaginatedStaffUserList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StaffUser"][];
+        };
+        PaginatedStatementLineList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StatementLine"][];
+        };
+        PaginatedStoreList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Store"][];
+        };
+        PaginatedSubmissionAnswerList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["SubmissionAnswer"][];
+        };
         PaginatedSubmissionList: {
             /** @example 123 */
             count: number;
@@ -2171,6 +7029,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Submission"][];
+        };
+        PaginatedSubmissionMediaList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["SubmissionMedia"][];
         };
         PaginatedTaskList: {
             /** @example 123 */
@@ -2201,6 +7074,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["TrainingEvent"][];
+        };
+        PaginatedWorkplanItemList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["WorkplanItem"][];
         };
         PaginatedYouthList: {
             /** @example 123 */
@@ -2290,6 +7178,154 @@ export interface components {
             /** Format: uuid */
             parent?: string | null;
         };
+        PatchedAccountingPeriod: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: int64 */
+            year?: number;
+            /** Format: int64 */
+            month?: number;
+            status?: components["schemas"]["AccountingPeriodStatusEnum"];
+            /** Format: date-time */
+            closed_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            closed_by?: number | null;
+        };
+        PatchedAggregation: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code?: string;
+            /** Format: decimal */
+            total_net_weight_kg?: string;
+            status?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season_crop?: string;
+            /** Format: uuid */
+            region?: string;
+        };
+        PatchedApprovalRequest: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            subject_type?: string;
+            subject_id?: string;
+            action?: string;
+            payload?: unknown;
+            /** Format: date-time */
+            readonly requested_at?: string;
+            status?: components["schemas"]["ApprovalRequestStatusEnum"];
+            /** Format: date-time */
+            decided_at?: string | null;
+            decision_reason?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            requested_by?: number;
+            decided_by?: number | null;
+        };
+        PatchedAssessment: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: decimal */
+            score?: string | null;
+            result?: components["schemas"]["AssessmentResultEnum"];
+            /** Format: date */
+            readonly assessed_on?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            event?: string | null;
+            /** Format: uuid */
+            youth?: string;
+            assessor?: number;
+        };
+        PatchedAttendance: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            present?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            event?: string;
+            /** Format: uuid */
+            youth?: string | null;
+            staff?: number | null;
+            /** Format: uuid */
+            party?: string | null;
+            recorded_by?: number;
+        };
+        PatchedBankAccount: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            kind?: components["schemas"]["KindEnum"];
+            account_last4?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            gl_account?: string;
+        };
         PatchedBudget: {
             /** Format: uuid */
             readonly id?: string;
@@ -2312,6 +7348,36 @@ export interface components {
             /** Format: uuid */
             season?: string | null;
             approved_by?: number | null;
+        };
+        PatchedBudgetLine: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            period_start?: string;
+            /** Format: date */
+            period_end?: string;
+            /** Format: decimal */
+            amount?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            budget?: string;
+            /** Format: uuid */
+            account?: string | null;
+            /** Format: uuid */
+            activity?: string | null;
+            /** Format: uuid */
+            region?: string | null;
         };
         PatchedCalendarEvent: {
             /** Format: uuid */
@@ -2376,7 +7442,7 @@ export interface components {
             is_deleted?: boolean;
             /** Format: date-time */
             deleted_at?: string | null;
-            scope_type?: components["schemas"]["ScopeTypeEnum"];
+            scope_type?: components["schemas"]["ConfigVersionScopeTypeEnum"];
             value?: unknown;
             /** Format: date */
             effective_from?: string;
@@ -2398,6 +7464,131 @@ export interface components {
             /** Format: uuid */
             group?: string | null;
             approved_by?: number | null;
+        };
+        PatchedConsent: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            consent_type?: components["schemas"]["ConsentTypeEnum"];
+            given?: boolean;
+            /** Format: date-time */
+            given_at?: string | null;
+            method?: components["schemas"]["ConsentMethodEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: date-time */
+            withdrawn_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            youth?: string;
+            /** Format: uuid */
+            document?: string | null;
+        };
+        PatchedConsultationEvent: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title?: string;
+            /** Format: date */
+            held_on?: string;
+            venue?: string;
+            /** Format: int64 */
+            attendance_count?: number;
+            summary?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region?: string;
+            /** Format: uuid */
+            facilitator?: string | null;
+        };
+        PatchedCrop: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            code?: string;
+            unit?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+        };
+        PatchedCropCalendarEntry: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            expected_start?: string;
+            /** Format: date */
+            expected_end?: string;
+            guidance_text_en?: string;
+            guidance_text_sw?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season_crop?: string;
+            /** Format: uuid */
+            growth_stage?: string;
+        };
+        PatchedEligibilityCheck: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            criterion_key?: string;
+            result?: components["schemas"]["EligibilityCheckResultEnum"];
+            evidence_note?: string;
+            /** Format: date-time */
+            readonly checked_at?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            youth?: string;
+            checked_by?: number;
+            waiver_approved_by?: number | null;
         };
         PatchedFieldVisit: {
             /** Format: uuid */
@@ -2434,6 +7625,39 @@ export interface components {
             /** Format: uuid */
             submission?: string | null;
         };
+        PatchedFormAssignment: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            scope_type?: components["schemas"]["FormAssignmentScopeTypeEnum"];
+            /** Format: date */
+            starts_on?: string;
+            /** Format: date */
+            ends_on?: string | null;
+            schedule_rule?: unknown;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            form_version?: string;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            season_crop?: string | null;
+            /** Format: uuid */
+            group?: string | null;
+            /** Format: uuid */
+            youth?: string | null;
+        };
         PatchedFormDefinition: {
             /** Format: uuid */
             readonly id?: string;
@@ -2455,6 +7679,80 @@ export interface components {
             created_by?: number | null;
             updated_by?: number | null;
             deleted_by?: number | null;
+        };
+        PatchedFormVersion: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: int64 */
+            version_no?: number;
+            schema?: unknown;
+            status?: components["schemas"]["FormVersionStatusEnum"];
+            /** Format: date-time */
+            published_at?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            definition?: string;
+            published_by?: number | null;
+        };
+        PatchedFund: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            code?: string;
+            /** Format: date */
+            starts_on?: string | null;
+            /** Format: date */
+            ends_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            donor?: string | null;
+        };
+        PatchedGoodsReceipt: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            readonly received_on?: string;
+            delivery_note_ref?: string;
+            status?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            order?: string;
+            /** Format: uuid */
+            store?: string;
+            received_by?: number;
         };
         PatchedGroup: {
             /** Format: uuid */
@@ -2484,6 +7782,55 @@ export interface components {
             deleted_by?: number | null;
             /** Format: uuid */
             region?: string;
+        };
+        PatchedGroupMembership: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** @default member */
+            role: components["schemas"]["RoleEnum"];
+            /** Format: date */
+            readonly joined_on?: string;
+            /** Format: date */
+            left_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            group?: string;
+            /** Format: uuid */
+            youth?: string;
+        };
+        PatchedGrowthStage: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            /** Format: int64 */
+            sequence?: number;
+            /** Format: int64 */
+            typical_days_from_planting?: number | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            crop?: string;
         };
         PatchedHarvestLot: {
             /** Format: uuid */
@@ -2521,6 +7868,30 @@ export interface components {
             /** Format: uuid */
             collection_site?: string | null;
             received_by?: number;
+        };
+        PatchedIndicator: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code?: string;
+            name?: string;
+            definition?: string;
+            unit?: string;
+            source_query_key?: string;
+            /** Format: decimal */
+            target_value?: string | null;
+            disaggregation?: unknown;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
         };
         PatchedInputDistribution: {
             /** Format: uuid */
@@ -2588,6 +7959,32 @@ export interface components {
             deleted_by?: number | null;
             /** Format: uuid */
             crop?: string | null;
+        };
+        PatchedIntervention: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            action_taken?: string;
+            /** Format: date-time */
+            readonly done_at?: string;
+            /** Format: decimal */
+            cost?: string | null;
+            /** Format: date */
+            follow_up_on?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            issue?: string | null;
+            done_by?: number;
         };
         PatchedIssue: {
             /** Format: uuid */
@@ -2689,6 +8086,42 @@ export interface components {
             /** Format: uuid */
             rule_snapshot?: string | null;
         };
+        PatchedMeeting: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title?: string;
+            /** Format: date-time */
+            held_at?: string;
+            attendees?: unknown;
+            agenda?: string;
+            minutes?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            chair?: number;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            document?: string | null;
+        };
+        PatchedMessageTemplate: {
+            /** Format: uuid */
+            readonly id?: string;
+            key?: string;
+            channel?: components["schemas"]["MessageTemplateChannelEnum"];
+            body_en?: string;
+            body_sw?: string;
+            variables?: unknown;
+        };
         PatchedMilestone: {
             /** Format: uuid */
             readonly id?: string;
@@ -2717,6 +8150,29 @@ export interface components {
             region?: string | null;
             /** Format: uuid */
             evidence_document?: string | null;
+        };
+        PatchedNotification: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: uuid */
+            readonly template?: string | null;
+            /** @default  */
+            readonly recipient_type: string;
+            /** @default  */
+            readonly recipient_id: string;
+            readonly phone_last4?: string;
+            readonly channel?: components["schemas"]["NotificationChannelEnum"];
+            readonly body?: string;
+            readonly status?: components["schemas"]["NotificationStatusEnum"];
+            readonly provider_ref?: string;
+            /** Format: date-time */
+            readonly sent_at?: string | null;
+            /** @default  */
+            readonly related_type: string;
+            /** @default  */
+            readonly related_id: string;
+            /** Format: date-time */
+            readonly created_at?: string;
         };
         PatchedParcel: {
             /** Format: uuid */
@@ -2750,6 +8206,28 @@ export interface components {
             /** Format: uuid */
             landowner?: string;
         };
+        PatchedPaymentBatch: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code?: string;
+            status?: string;
+            /** Format: decimal */
+            total_amount?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region?: string;
+        };
         PatchedPaymentInstruction: {
             /** Format: uuid */
             readonly id?: string;
@@ -2766,7 +8244,7 @@ export interface components {
             payee_type?: components["schemas"]["PayeeTypeEnum"];
             /** Format: decimal */
             amount?: string;
-            method?: components["schemas"]["MethodEnum"];
+            method?: components["schemas"]["PaymentInstructionMethodEnum"];
             destination_last4?: string;
             /** @default draft */
             status: components["schemas"]["PaymentInstructionStatusEnum"];
@@ -2855,6 +8333,31 @@ export interface components {
             /** Format: uuid */
             youth?: string | null;
         };
+        PatchedProject: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            code?: string;
+            /** Format: date */
+            start_date?: string;
+            /** Format: date */
+            end_date?: string;
+            status?: string;
+            default_currency?: string;
+            timezone?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+        };
         PatchedPurchaseOrder: {
             /** Format: uuid */
             readonly id?: string;
@@ -2885,6 +8388,54 @@ export interface components {
             /** Format: uuid */
             region?: string;
             approved_by?: number | null;
+        };
+        PatchedPurchaseRequest: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code?: string;
+            /** Format: date */
+            needed_by?: string;
+            justification?: string;
+            status?: components["schemas"]["PurchaseRequestStatusEnum"];
+            /** Format: decimal */
+            estimated_total?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region?: string;
+            requested_by?: number;
+        };
+        PatchedRegion: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            code?: string;
+            county?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            project?: string;
         };
         PatchedRegisterParty: {
             /** Format: uuid */
@@ -3022,6 +8573,97 @@ export interface components {
             region?: string | null;
             owner?: number;
         };
+        PatchedSale: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code?: string;
+            /** Format: date */
+            sold_on?: string;
+            /** Format: decimal */
+            quantity_kg?: string;
+            /** Format: decimal */
+            price_per_kg?: string;
+            /** Format: decimal */
+            gross_amount?: string;
+            status?: components["schemas"]["SaleStatusEnum"];
+            invoice_ref?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            aggregation?: string | null;
+            /** Format: uuid */
+            lot?: string | null;
+            /** Format: uuid */
+            buyer?: string;
+            /** Format: uuid */
+            region?: string;
+            /** Format: uuid */
+            rule_snapshot?: string | null;
+        };
+        PatchedSeason: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            /** Format: date */
+            starts_on?: string;
+            /** Format: date */
+            ends_on?: string;
+            status?: components["schemas"]["SeasonStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            project?: string;
+        };
+        PatchedSeasonCrop: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            planting_window_start?: string | null;
+            /** Format: date */
+            planting_window_end?: string | null;
+            /** Format: date */
+            expected_harvest_start?: string | null;
+            /** Format: date */
+            expected_harvest_end?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season?: string;
+            /** Format: uuid */
+            crop?: string;
+            /** Format: uuid */
+            region?: string;
+        };
         PatchedSettlement: {
             /** Format: uuid */
             readonly id?: string;
@@ -3060,10 +8702,100 @@ export interface components {
             /** Format: uuid */
             reversal_of?: string | null;
         };
+        PatchedSite: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            site_type?: components["schemas"]["SiteTypeEnum"];
+            /** Format: decimal */
+            gps_lat?: string | null;
+            /** Format: decimal */
+            gps_lng?: string | null;
+            address?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region?: string;
+        };
+        PatchedStaffUser: {
+            readonly id?: number;
+            /** Format: email */
+            email?: string;
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username?: string;
+            first_name?: string;
+            last_name?: string;
+            phone_e164?: string;
+            job_title?: string;
+            /**
+             * Active
+             * @description Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
+             */
+            is_active?: boolean;
+        };
+        PatchedStatementLine: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            txn_date?: string;
+            /** Format: decimal */
+            amount?: string;
+            reference?: string;
+            narrative?: string;
+            match_status?: components["schemas"]["MatchStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            bank_account?: string;
+            matched_journal_line?: number | null;
+        };
+        PatchedStore: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            site?: string;
+            /** Format: uuid */
+            region?: string;
+            storekeeper?: number | null;
+        };
         PatchedSubmission: {
             /** Format: uuid */
             readonly id?: string;
-            channel?: components["schemas"]["ChannelEnum"];
+            channel?: components["schemas"]["SubmissionChannelEnum"];
             status?: components["schemas"]["SubmissionStatusEnum"];
             /** Format: date */
             observed_on?: string;
@@ -3173,6 +8905,41 @@ export interface components {
             /** Format: uuid */
             trainer_party?: string | null;
         };
+        PatchedWorkplanItem: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title?: string;
+            /** Format: date */
+            planned_start?: string;
+            /** Format: date */
+            planned_end?: string;
+            /** Format: date */
+            actual_start?: string | null;
+            /** Format: date */
+            actual_end?: string | null;
+            /** Format: int64 */
+            percent_complete?: number;
+            status?: components["schemas"]["WorkplanItemStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            parent?: string | null;
+            owner?: number;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            budget_line?: string | null;
+        };
         PatchedYouth: {
             /** Format: uuid */
             readonly id?: string;
@@ -3235,6 +9002,28 @@ export interface components {
          * @enum {string}
          */
         PayerTypeEnum: "project" | "group" | "youth";
+        PaymentBatch: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code: string;
+            status?: string;
+            /** Format: decimal */
+            total_amount?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region: string;
+        };
         PaymentInstruction: {
             /** Format: uuid */
             readonly id: string;
@@ -3251,7 +9040,7 @@ export interface components {
             payee_type: components["schemas"]["PayeeTypeEnum"];
             /** Format: decimal */
             amount: string;
-            method?: components["schemas"]["MethodEnum"];
+            method?: components["schemas"]["PaymentInstructionMethodEnum"];
             destination_last4?: string;
             /** @default draft */
             status: components["schemas"]["PaymentInstructionStatusEnum"];
@@ -3278,6 +9067,13 @@ export interface components {
             batch?: string | null;
             approved_by?: number | null;
         };
+        /**
+         * @description * `mpesa_b2c` - M-Pesa B2C
+         *     * `bank` - Bank
+         *     * `cash` - Cash
+         * @enum {string}
+         */
+        PaymentInstructionMethodEnum: "mpesa_b2c" | "bank" | "cash";
         /**
          * @description * `draft` - Draft
          *     * `approved` - Approved
@@ -3388,6 +9184,31 @@ export interface components {
          * @enum {string}
          */
         PriorityEnum: "low" | "normal" | "high" | "urgent";
+        Project: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            code: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            status?: string;
+            default_currency?: string;
+            timezone?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+        };
         PurchaseOrder: {
             /** Format: uuid */
             readonly id: string;
@@ -3429,6 +9250,42 @@ export interface components {
          * @enum {string}
          */
         PurchaseOrderStatusEnum: "draft" | "approved" | "sent" | "partially_received" | "received" | "cancelled";
+        PurchaseRequest: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code: string;
+            /** Format: date */
+            needed_by: string;
+            justification?: string;
+            status?: components["schemas"]["PurchaseRequestStatusEnum"];
+            /** Format: decimal */
+            estimated_total?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region: string;
+            requested_by: number;
+        };
+        /**
+         * @description * `draft` - Draft
+         *     * `pending_approval` - Pending approval
+         *     * `approved` - Approved
+         *     * `rejected` - Rejected
+         *     * `ordered` - Ordered
+         *     * `cancelled` - Cancelled
+         * @enum {string}
+         */
+        PurchaseRequestStatusEnum: "draft" | "pending_approval" | "approved" | "rejected" | "ordered" | "cancelled";
         /**
          * @description * `crop_report` - Crop report
          *     * `field_visit` - Field visit
@@ -3445,6 +9302,28 @@ export interface components {
          * @enum {string}
          */
         RecoveryModeEnum: "grant" | "loan" | "deduction";
+        Region: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            code: string;
+            county?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            project: string;
+        };
         RegisterParty: {
             /** Format: uuid */
             readonly id: string;
@@ -3624,13 +9503,119 @@ export interface components {
          */
         RiskStatusEnum: "open" | "monitoring" | "closed" | "occurred";
         /**
-         * @description * `project` - Project
-         *     * `region` - Region
-         *     * `season_crop` - Season/Crop
-         *     * `group` - Group
+         * @description * `member` - Member
+         *     * `chair` - Chair
+         *     * `secretary` - Secretary
+         *     * `treasurer` - Treasurer
          * @enum {string}
          */
-        ScopeTypeEnum: "project" | "region" | "season_crop" | "group";
+        RoleEnum: "member" | "chair" | "secretary" | "treasurer";
+        Sale: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            code: string;
+            /** Format: date */
+            sold_on: string;
+            /** Format: decimal */
+            quantity_kg: string;
+            /** Format: decimal */
+            price_per_kg: string;
+            /** Format: decimal */
+            gross_amount: string;
+            status?: components["schemas"]["SaleStatusEnum"];
+            invoice_ref?: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            aggregation?: string | null;
+            /** Format: uuid */
+            lot?: string | null;
+            /** Format: uuid */
+            buyer: string;
+            /** Format: uuid */
+            region: string;
+            /** Format: uuid */
+            rule_snapshot?: string | null;
+        };
+        /**
+         * @description * `draft` - Draft
+         *     * `confirmed` - Confirmed
+         *     * `paid` - Paid
+         *     * `cancelled` - Cancelled
+         * @enum {string}
+         */
+        SaleStatusEnum: "draft" | "confirmed" | "paid" | "cancelled";
+        Season: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+            status?: components["schemas"]["SeasonStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            project: string;
+        };
+        SeasonCrop: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            planting_window_start?: string | null;
+            /** Format: date */
+            planting_window_end?: string | null;
+            /** Format: date */
+            expected_harvest_start?: string | null;
+            /** Format: date */
+            expected_harvest_end?: string | null;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            season: string;
+            /** Format: uuid */
+            crop: string;
+            /** Format: uuid */
+            region: string;
+        };
+        /**
+         * @description * `planned` - Planned
+         *     * `active` - Active
+         *     * `closed` - Closed
+         * @enum {string}
+         */
+        SeasonStatusEnum: "planned" | "active" | "closed";
         Settlement: {
             /** Format: uuid */
             readonly id: string;
@@ -3693,6 +9678,41 @@ export interface components {
          * @enum {string}
          */
         SignerTypeEnum: "project" | "group" | "youth";
+        Site: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            site_type?: components["schemas"]["SiteTypeEnum"];
+            /** Format: decimal */
+            gps_lat?: string | null;
+            /** Format: decimal */
+            gps_lng?: string | null;
+            address?: string;
+            is_active?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            region: string;
+        };
+        /**
+         * @description * `training` - Training
+         *     * `store` - Store
+         *     * `collection` - Collection
+         *     * `office` - Office
+         *     * `other` - Other
+         * @enum {string}
+         */
+        SiteTypeEnum: "training" | "store" | "collection" | "office" | "other";
         StaffUser: {
             readonly id: number;
             /** Format: email */
@@ -3709,10 +9729,58 @@ export interface components {
              */
             is_active?: boolean;
         };
+        StatementLine: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            /** Format: date */
+            txn_date: string;
+            /** Format: decimal */
+            amount: string;
+            reference: string;
+            narrative?: string;
+            match_status?: components["schemas"]["MatchStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            bank_account: string;
+            matched_journal_line?: number | null;
+        };
+        Store: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            name: string;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            site: string;
+            /** Format: uuid */
+            region: string;
+            storekeeper?: number | null;
+        };
         Submission: {
             /** Format: uuid */
             readonly id: string;
-            channel?: components["schemas"]["ChannelEnum"];
+            channel?: components["schemas"]["SubmissionChannelEnum"];
             status?: components["schemas"]["SubmissionStatusEnum"];
             /** Format: date */
             observed_on: string;
@@ -3756,6 +9824,72 @@ export interface components {
             reviewed_by?: number | null;
             /** Format: uuid */
             supersedes?: string | null;
+        };
+        SubmissionAnswer: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            question_key: string;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            repeat_index: number;
+            value_text?: string | null;
+            /** Format: decimal */
+            value_number?: string | null;
+            /** Format: date */
+            value_date?: string | null;
+            value_json?: unknown;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            submission: string;
+        };
+        /**
+         * @description * `app` - App
+         *     * `ussd` - USSD
+         *     * `sms` - SMS
+         *     * `staff_web` - Staff web
+         * @enum {string}
+         */
+        SubmissionChannelEnum: "app" | "ussd" | "sms" | "staff_web";
+        SubmissionMedia: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            question_key: string;
+            file?: string;
+            content_type?: string;
+            /** Format: int64 */
+            size_bytes?: number;
+            sha256?: string;
+            upload_status?: components["schemas"]["UploadStatusEnum"];
+            /** Format: date-time */
+            captured_at?: string | null;
+            exif_stripped?: boolean;
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            submission: string;
         };
         /**
          * @description * `draft` - Draft
@@ -3859,6 +9993,14 @@ export interface components {
          */
         TrainingTypeEnum: "tot" | "youth" | "refresher" | "other";
         /**
+         * @description * `pending` - Pending
+         *     * `uploading` - Uploading
+         *     * `complete` - Complete
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        UploadStatusEnum: "pending" | "uploading" | "complete" | "failed";
+        /**
          * @description * `int` - Integer
          *     * `decimal` - Decimal
          *     * `bool` - Boolean
@@ -3884,6 +10026,50 @@ export interface components {
          * @enum {string}
          */
         VisitTypeEnum: "routine" | "follow_up" | "verification" | "harvest";
+        WorkplanItem: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: int64 */
+            version?: number;
+            is_deleted?: boolean;
+            /** Format: date-time */
+            deleted_at?: string | null;
+            title: string;
+            /** Format: date */
+            planned_start: string;
+            /** Format: date */
+            planned_end: string;
+            /** Format: date */
+            actual_start?: string | null;
+            /** Format: date */
+            actual_end?: string | null;
+            /** Format: int64 */
+            percent_complete?: number;
+            status?: components["schemas"]["WorkplanItemStatusEnum"];
+            created_by?: number | null;
+            updated_by?: number | null;
+            deleted_by?: number | null;
+            /** Format: uuid */
+            parent?: string | null;
+            owner: number;
+            /** Format: uuid */
+            region?: string | null;
+            /** Format: uuid */
+            budget_line?: string | null;
+        };
+        /**
+         * @description * `not_started` - Not started
+         *     * `in_progress` - In progress
+         *     * `blocked` - Blocked
+         *     * `done` - Done
+         *     * `cancelled` - Cancelled
+         * @enum {string}
+         */
+        WorkplanItemStatusEnum: "not_started" | "in_progress" | "blocked" | "done" | "cancelled";
         Youth: {
             /** Format: uuid */
             readonly id: string;
@@ -3953,6 +10139,42 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    v1_auth_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     v1_auth_me_retrieve: {
         parameters: {
             query?: never;
@@ -3972,11 +10194,275 @@ export interface operations {
             };
         };
     };
+    v1_auth_mfa_enrol_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_mfa_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_refresh_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_accounting_periods_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAccountingPeriodList"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingPeriod"];
+                "application/x-www-form-urlencoded": components["schemas"]["AccountingPeriod"];
+                "multipart/form-data": components["schemas"]["AccountingPeriod"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingPeriod"];
+                "application/x-www-form-urlencoded": components["schemas"]["AccountingPeriod"];
+                "multipart/form-data": components["schemas"]["AccountingPeriod"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_accounting_periods_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAccountingPeriod"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAccountingPeriod"];
+                "multipart/form-data": components["schemas"]["PatchedAccountingPeriod"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingPeriod"];
+                "application/x-www-form-urlencoded": components["schemas"]["AccountingPeriod"];
+                "multipart/form-data": components["schemas"]["AccountingPeriod"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
+    v1_staff_accounting_periods_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this accounting period. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingPeriod"];
+                "application/x-www-form-urlencoded": components["schemas"]["AccountingPeriod"];
+                "multipart/form-data": components["schemas"]["AccountingPeriod"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingPeriod"];
+                };
+            };
+        };
+    };
     v1_staff_accounts_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4118,11 +10604,1215 @@ export interface operations {
             };
         };
     };
+    v1_staff_accounts_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Account"];
+                "application/x-www-form-urlencoded": components["schemas"]["Account"];
+                "multipart/form-data": components["schemas"]["Account"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAggregationList"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Aggregation"];
+                "application/x-www-form-urlencoded": components["schemas"]["Aggregation"];
+                "multipart/form-data": components["schemas"]["Aggregation"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Aggregation"];
+                "application/x-www-form-urlencoded": components["schemas"]["Aggregation"];
+                "multipart/form-data": components["schemas"]["Aggregation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_aggregations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAggregation"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAggregation"];
+                "multipart/form-data": components["schemas"]["PatchedAggregation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_sell_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Aggregation"];
+                "application/x-www-form-urlencoded": components["schemas"]["Aggregation"];
+                "multipart/form-data": components["schemas"]["Aggregation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_aggregations_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this aggregation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Aggregation"];
+                "application/x-www-form-urlencoded": components["schemas"]["Aggregation"];
+                "multipart/form-data": components["schemas"]["Aggregation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aggregation"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedApprovalRequestList"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApprovalRequest"];
+                "multipart/form-data": components["schemas"]["ApprovalRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApprovalRequest"];
+                "multipart/form-data": components["schemas"]["ApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_approvals_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedApprovalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedApprovalRequest"];
+                "multipart/form-data": components["schemas"]["PatchedApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_decide_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApprovalRequest"];
+                "multipart/form-data": components["schemas"]["ApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_approvals_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this approval request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApprovalRequest"];
+                "multipart/form-data": components["schemas"]["ApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentList"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Assessment"];
+                "application/x-www-form-urlencoded": components["schemas"]["Assessment"];
+                "multipart/form-data": components["schemas"]["Assessment"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this assessment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this assessment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Assessment"];
+                "application/x-www-form-urlencoded": components["schemas"]["Assessment"];
+                "multipart/form-data": components["schemas"]["Assessment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this assessment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_assessments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this assessment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAssessment"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAssessment"];
+                "multipart/form-data": components["schemas"]["PatchedAssessment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_staff_assessments_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this assessment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Assessment"];
+                "application/x-www-form-urlencoded": components["schemas"]["Assessment"];
+                "multipart/form-data": components["schemas"]["Assessment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAttendanceList"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Attendance"];
+                "application/x-www-form-urlencoded": components["schemas"]["Attendance"];
+                "multipart/form-data": components["schemas"]["Attendance"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attendance"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this attendance. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attendance"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this attendance. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Attendance"];
+                "application/x-www-form-urlencoded": components["schemas"]["Attendance"];
+                "multipart/form-data": components["schemas"]["Attendance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attendance"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this attendance. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_attendance_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this attendance. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAttendance"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAttendance"];
+                "multipart/form-data": components["schemas"]["PatchedAttendance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attendance"];
+                };
+            };
+        };
+    };
+    v1_staff_attendance_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this attendance. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Attendance"];
+                "application/x-www-form-urlencoded": components["schemas"]["Attendance"];
+                "multipart/form-data": components["schemas"]["Attendance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Attendance"];
+                };
+            };
+        };
+    };
+    v1_staff_audit_logs_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAuditLogList"];
+                };
+            };
+        };
+    };
+    v1_staff_audit_logs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this audit log. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditLog"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedBankAccountList"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankAccount"];
+                "application/x-www-form-urlencoded": components["schemas"]["BankAccount"];
+                "multipart/form-data": components["schemas"]["BankAccount"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankAccount"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this bank account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankAccount"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this bank account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankAccount"];
+                "application/x-www-form-urlencoded": components["schemas"]["BankAccount"];
+                "multipart/form-data": components["schemas"]["BankAccount"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankAccount"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this bank account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_bank_accounts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this bank account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedBankAccount"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedBankAccount"];
+                "multipart/form-data": components["schemas"]["PatchedBankAccount"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankAccount"];
+                };
+            };
+        };
+    };
+    v1_staff_bank_accounts_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this bank account. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankAccount"];
+                "application/x-www-form-urlencoded": components["schemas"]["BankAccount"];
+                "multipart/form-data": components["schemas"]["BankAccount"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankAccount"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedBudgetLineList"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["BudgetLine"];
+                "multipart/form-data": components["schemas"]["BudgetLine"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetLine"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetLine"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["BudgetLine"];
+                "multipart/form-data": components["schemas"]["BudgetLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetLine"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_budget_lines_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedBudgetLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedBudgetLine"];
+                "multipart/form-data": components["schemas"]["PatchedBudgetLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetLine"];
+                };
+            };
+        };
+    };
+    v1_staff_budget_lines_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BudgetLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["BudgetLine"];
+                "multipart/form-data": components["schemas"]["BudgetLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetLine"];
+                };
+            };
+        };
+    };
     v1_staff_budgets_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4264,11 +11954,43 @@ export interface operations {
             };
         };
     };
+    v1_staff_budgets_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this budget. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Budget"];
+                "application/x-www-form-urlencoded": components["schemas"]["Budget"];
+                "multipart/form-data": components["schemas"]["Budget"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Budget"];
+                };
+            };
+        };
+    };
     v1_staff_calendar_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4289,8 +12011,12 @@ export interface operations {
     v1_staff_calendar_events_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4432,11 +12158,61 @@ export interface operations {
             };
         };
     };
+    v1_staff_calendar_events_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this calendar event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["CalendarEvent"];
+                "multipart/form-data": components["schemas"]["CalendarEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvent"];
+                };
+            };
+        };
+    };
+    "v1_staff_calendar_export.ics_retrieve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     v1_staff_config_settings_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4578,11 +12354,43 @@ export interface operations {
             };
         };
     };
+    v1_staff_config_settings_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this config setting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigSetting"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConfigSetting"];
+                "multipart/form-data": components["schemas"]["ConfigSetting"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfigSetting"];
+                };
+            };
+        };
+    };
     v1_staff_config_versions_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4724,6 +12532,792 @@ export interface operations {
             };
         };
     };
+    v1_staff_config_versions_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this config version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConfigVersion"];
+                "multipart/form-data": components["schemas"]["ConfigVersion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfigVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_config_versions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this config version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConfigVersion"];
+                "multipart/form-data": components["schemas"]["ConfigVersion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfigVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_config_effective_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_consents_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedConsentList"];
+                };
+            };
+        };
+    };
+    v1_staff_consents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Consent"];
+                "application/x-www-form-urlencoded": components["schemas"]["Consent"];
+                "multipart/form-data": components["schemas"]["Consent"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Consent"];
+                };
+            };
+        };
+    };
+    v1_staff_consents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consent. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Consent"];
+                };
+            };
+        };
+    };
+    v1_staff_consents_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consent. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Consent"];
+                "application/x-www-form-urlencoded": components["schemas"]["Consent"];
+                "multipart/form-data": components["schemas"]["Consent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Consent"];
+                };
+            };
+        };
+    };
+    v1_staff_consents_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consent. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_consents_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consent. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedConsent"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedConsent"];
+                "multipart/form-data": components["schemas"]["PatchedConsent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Consent"];
+                };
+            };
+        };
+    };
+    v1_staff_consents_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consent. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Consent"];
+                "application/x-www-form-urlencoded": components["schemas"]["Consent"];
+                "multipart/form-data": components["schemas"]["Consent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Consent"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedConsultationEventList"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConsultationEvent"];
+                "multipart/form-data": components["schemas"]["ConsultationEvent"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consultation event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consultation event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConsultationEvent"];
+                "multipart/form-data": components["schemas"]["ConsultationEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consultation event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_consultations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consultation event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedConsultationEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedConsultationEvent"];
+                "multipart/form-data": components["schemas"]["PatchedConsultationEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_consultations_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this consultation event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConsultationEvent"];
+                "multipart/form-data": components["schemas"]["ConsultationEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCropCalendarEntryList"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CropCalendarEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["CropCalendarEntry"];
+                "multipart/form-data": components["schemas"]["CropCalendarEntry"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropCalendarEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop calendar entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropCalendarEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop calendar entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CropCalendarEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["CropCalendarEntry"];
+                "multipart/form-data": components["schemas"]["CropCalendarEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropCalendarEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop calendar entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop calendar entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCropCalendarEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCropCalendarEntry"];
+                "multipart/form-data": components["schemas"]["PatchedCropCalendarEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropCalendarEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_crop_calendar_entries_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop calendar entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CropCalendarEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["CropCalendarEntry"];
+                "multipart/form-data": components["schemas"]["CropCalendarEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropCalendarEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCropList"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Crop"];
+                "application/x-www-form-urlencoded": components["schemas"]["Crop"];
+                "multipart/form-data": components["schemas"]["Crop"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Crop"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Crop"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Crop"];
+                "application/x-www-form-urlencoded": components["schemas"]["Crop"];
+                "multipart/form-data": components["schemas"]["Crop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Crop"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_crops_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCrop"];
+                "multipart/form-data": components["schemas"]["PatchedCrop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Crop"];
+                };
+            };
+        };
+    };
+    v1_staff_crops_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Crop"];
+                "application/x-www-form-urlencoded": components["schemas"]["Crop"];
+                "multipart/form-data": components["schemas"]["Crop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Crop"];
+                };
+            };
+        };
+    };
     v1_staff_dashboard_pm_retrieve: {
         parameters: {
             query?: never;
@@ -4743,11 +13337,36 @@ export interface operations {
             };
         };
     };
+    v1_staff_dashboard_region_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                region_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     v1_staff_distributions_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -4889,11 +13508,425 @@ export interface operations {
             };
         };
     };
+    v1_staff_distributions_acknowledge_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this input distribution. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InputDistribution"];
+                "application/x-www-form-urlencoded": components["schemas"]["InputDistribution"];
+                "multipart/form-data": components["schemas"]["InputDistribution"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputDistribution"];
+                };
+            };
+        };
+    };
+    v1_staff_distributions_gates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this input distribution. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputDistribution"];
+                };
+            };
+        };
+    };
+    v1_staff_distributions_issue_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this input distribution. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InputDistribution"];
+                "application/x-www-form-urlencoded": components["schemas"]["InputDistribution"];
+                "multipart/form-data": components["schemas"]["InputDistribution"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputDistribution"];
+                };
+            };
+        };
+    };
+    v1_staff_distributions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this input distribution. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InputDistribution"];
+                "application/x-www-form-urlencoded": components["schemas"]["InputDistribution"];
+                "multipart/form-data": components["schemas"]["InputDistribution"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputDistribution"];
+                };
+            };
+        };
+    };
+    v1_staff_documents_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDocumentList"];
+                };
+            };
+        };
+    };
+    v1_staff_documents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Document"];
+                "application/x-www-form-urlencoded": components["schemas"]["Document"];
+                "multipart/form-data": components["schemas"]["Document"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    v1_staff_documents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this document. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    v1_staff_documents_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this document. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Document"];
+                "application/x-www-form-urlencoded": components["schemas"]["Document"];
+                "multipart/form-data": components["schemas"]["Document"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEligibilityCheckList"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibilityCheck"];
+                "application/x-www-form-urlencoded": components["schemas"]["EligibilityCheck"];
+                "multipart/form-data": components["schemas"]["EligibilityCheck"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this eligibility check. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this eligibility check. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibilityCheck"];
+                "application/x-www-form-urlencoded": components["schemas"]["EligibilityCheck"];
+                "multipart/form-data": components["schemas"]["EligibilityCheck"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this eligibility check. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_eligibility_checks_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this eligibility check. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEligibilityCheck"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEligibilityCheck"];
+                "multipart/form-data": components["schemas"]["PatchedEligibilityCheck"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this eligibility check. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibilityCheck"];
+                "application/x-www-form-urlencoded": components["schemas"]["EligibilityCheck"];
+                "multipart/form-data": components["schemas"]["EligibilityCheck"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
+    v1_staff_eligibility_checks_run_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EligibilityCheck"];
+                "application/x-www-form-urlencoded": components["schemas"]["EligibilityCheck"];
+                "multipart/form-data": components["schemas"]["EligibilityCheck"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityCheck"];
+                };
+            };
+        };
+    };
     v1_staff_field_visits_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5035,11 +14068,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_field_visits_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this field visit. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldVisit"];
+                "application/x-www-form-urlencoded": components["schemas"]["FieldVisit"];
+                "multipart/form-data": components["schemas"]["FieldVisit"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldVisit"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFormAssignmentList"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormAssignment"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormAssignment"];
+                "multipart/form-data": components["schemas"]["FormAssignment"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormAssignment"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form assignment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormAssignment"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form assignment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormAssignment"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormAssignment"];
+                "multipart/form-data": components["schemas"]["FormAssignment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormAssignment"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form assignment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_form_assignments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form assignment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFormAssignment"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFormAssignment"];
+                "multipart/form-data": components["schemas"]["PatchedFormAssignment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormAssignment"];
+                };
+            };
+        };
+    };
+    v1_staff_form_assignments_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form assignment. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormAssignment"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormAssignment"];
+                "multipart/form-data": components["schemas"]["FormAssignment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormAssignment"];
+                };
+            };
+        };
+    };
     v1_staff_form_definitions_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5181,11 +14424,783 @@ export interface operations {
             };
         };
     };
+    v1_staff_form_definitions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form definition. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormDefinition"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormDefinition"];
+                "multipart/form-data": components["schemas"]["FormDefinition"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDefinition"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFormVersionList"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormVersion"];
+                "multipart/form-data": components["schemas"]["FormVersion"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormVersion"];
+                "multipart/form-data": components["schemas"]["FormVersion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_form_versions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFormVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFormVersion"];
+                "multipart/form-data": components["schemas"]["PatchedFormVersion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_form_versions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this form version. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormVersion"];
+                "application/x-www-form-urlencoded": components["schemas"]["FormVersion"];
+                "multipart/form-data": components["schemas"]["FormVersion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormVersion"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFundList"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Fund"];
+                "application/x-www-form-urlencoded": components["schemas"]["Fund"];
+                "multipart/form-data": components["schemas"]["Fund"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fund"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this fund. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fund"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this fund. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Fund"];
+                "application/x-www-form-urlencoded": components["schemas"]["Fund"];
+                "multipart/form-data": components["schemas"]["Fund"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fund"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this fund. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_funds_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this fund. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFund"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFund"];
+                "multipart/form-data": components["schemas"]["PatchedFund"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fund"];
+                };
+            };
+        };
+    };
+    v1_staff_funds_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this fund. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Fund"];
+                "application/x-www-form-urlencoded": components["schemas"]["Fund"];
+                "multipart/form-data": components["schemas"]["Fund"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Fund"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGoodsReceiptList"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoodsReceipt"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoodsReceipt"];
+                "multipart/form-data": components["schemas"]["GoodsReceipt"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoodsReceipt"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this goods receipt. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoodsReceipt"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this goods receipt. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoodsReceipt"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoodsReceipt"];
+                "multipart/form-data": components["schemas"]["GoodsReceipt"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoodsReceipt"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this goods receipt. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_goods_receipts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this goods receipt. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGoodsReceipt"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGoodsReceipt"];
+                "multipart/form-data": components["schemas"]["PatchedGoodsReceipt"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoodsReceipt"];
+                };
+            };
+        };
+    };
+    v1_staff_goods_receipts_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this goods receipt. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoodsReceipt"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoodsReceipt"];
+                "multipart/form-data": components["schemas"]["GoodsReceipt"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoodsReceipt"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGroupMembershipList"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupMembership"];
+                "multipart/form-data": components["schemas"]["GroupMembership"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupMembership"];
+                "multipart/form-data": components["schemas"]["GroupMembership"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_group_memberships_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGroupMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGroupMembership"];
+                "multipart/form-data": components["schemas"]["PatchedGroupMembership"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_remove_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupMembership"];
+                "multipart/form-data": components["schemas"]["GroupMembership"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    v1_staff_group_memberships_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group membership. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupMembership"];
+                "multipart/form-data": components["schemas"]["GroupMembership"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
     v1_staff_groups_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5327,11 +15342,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_groups_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this group. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Group"];
+                "application/x-www-form-urlencoded": components["schemas"]["Group"];
+                "multipart/form-data": components["schemas"]["Group"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGrowthStageList"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrowthStage"];
+                "application/x-www-form-urlencoded": components["schemas"]["GrowthStage"];
+                "multipart/form-data": components["schemas"]["GrowthStage"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrowthStage"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this growth stage. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrowthStage"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this growth stage. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrowthStage"];
+                "application/x-www-form-urlencoded": components["schemas"]["GrowthStage"];
+                "multipart/form-data": components["schemas"]["GrowthStage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrowthStage"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this growth stage. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_growth_stages_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this growth stage. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGrowthStage"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGrowthStage"];
+                "multipart/form-data": components["schemas"]["PatchedGrowthStage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrowthStage"];
+                };
+            };
+        };
+    };
+    v1_staff_growth_stages_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this growth stage. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrowthStage"];
+                "application/x-www-form-urlencoded": components["schemas"]["GrowthStage"];
+                "multipart/form-data": components["schemas"]["GrowthStage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GrowthStage"];
+                };
+            };
+        };
+    };
     v1_staff_harvest_lots_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5473,11 +15698,249 @@ export interface operations {
             };
         };
     };
+    v1_staff_harvest_lots_grade_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this harvest lot. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HarvestLot"];
+                "application/x-www-form-urlencoded": components["schemas"]["HarvestLot"];
+                "multipart/form-data": components["schemas"]["HarvestLot"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HarvestLot"];
+                };
+            };
+        };
+    };
+    v1_staff_harvest_lots_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this harvest lot. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HarvestLot"];
+                "application/x-www-form-urlencoded": components["schemas"]["HarvestLot"];
+                "multipart/form-data": components["schemas"]["HarvestLot"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HarvestLot"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIndicatorList"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Indicator"];
+                "application/x-www-form-urlencoded": components["schemas"]["Indicator"];
+                "multipart/form-data": components["schemas"]["Indicator"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Indicator"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this indicator. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Indicator"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this indicator. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Indicator"];
+                "application/x-www-form-urlencoded": components["schemas"]["Indicator"];
+                "multipart/form-data": components["schemas"]["Indicator"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Indicator"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this indicator. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_indicators_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this indicator. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedIndicator"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedIndicator"];
+                "multipart/form-data": components["schemas"]["PatchedIndicator"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Indicator"];
+                };
+            };
+        };
+    };
+    v1_staff_indicators_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this indicator. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Indicator"];
+                "application/x-www-form-urlencoded": components["schemas"]["Indicator"];
+                "multipart/form-data": components["schemas"]["Indicator"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Indicator"];
+                };
+            };
+        };
+    };
     v1_staff_input_items_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5619,11 +16082,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_input_items_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this input item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InputItem"];
+                "application/x-www-form-urlencoded": components["schemas"]["InputItem"];
+                "multipart/form-data": components["schemas"]["InputItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InputItem"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedInterventionList"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Intervention"];
+                "application/x-www-form-urlencoded": components["schemas"]["Intervention"];
+                "multipart/form-data": components["schemas"]["Intervention"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intervention"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this intervention. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intervention"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this intervention. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Intervention"];
+                "application/x-www-form-urlencoded": components["schemas"]["Intervention"];
+                "multipart/form-data": components["schemas"]["Intervention"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intervention"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this intervention. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_interventions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this intervention. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedIntervention"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedIntervention"];
+                "multipart/form-data": components["schemas"]["PatchedIntervention"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intervention"];
+                };
+            };
+        };
+    };
+    v1_staff_interventions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this intervention. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Intervention"];
+                "application/x-www-form-urlencoded": components["schemas"]["Intervention"];
+                "multipart/form-data": components["schemas"]["Intervention"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intervention"];
+                };
+            };
+        };
+    };
     v1_staff_issues_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5765,11 +16438,99 @@ export interface operations {
             };
         };
     };
+    v1_staff_issues_escalate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this issue. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Issue"];
+                "application/x-www-form-urlencoded": components["schemas"]["Issue"];
+                "multipart/form-data": components["schemas"]["Issue"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Issue"];
+                };
+            };
+        };
+    };
+    v1_staff_issues_resolve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this issue. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Issue"];
+                "application/x-www-form-urlencoded": components["schemas"]["Issue"];
+                "multipart/form-data": components["schemas"]["Issue"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Issue"];
+                };
+            };
+        };
+    };
+    v1_staff_issues_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this issue. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Issue"];
+                "application/x-www-form-urlencoded": components["schemas"]["Issue"];
+                "multipart/form-data": components["schemas"]["Issue"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Issue"];
+                };
+            };
+        };
+    };
     v1_staff_journals_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -5911,11 +16672,99 @@ export interface operations {
             };
         };
     };
+    v1_staff_journals_post_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this journal entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["JournalEntry"];
+                "multipart/form-data": components["schemas"]["JournalEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_journals_reverse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this journal entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["JournalEntry"];
+                "multipart/form-data": components["schemas"]["JournalEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntry"];
+                };
+            };
+        };
+    };
+    v1_staff_journals_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this journal entry. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalEntry"];
+                "application/x-www-form-urlencoded": components["schemas"]["JournalEntry"];
+                "multipart/form-data": components["schemas"]["JournalEntry"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntry"];
+                };
+            };
+        };
+    };
     v1_staff_leases_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6057,11 +16906,399 @@ export interface operations {
             };
         };
     };
+    v1_staff_leases_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this lease. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Lease"];
+                "application/x-www-form-urlencoded": components["schemas"]["Lease"];
+                "multipart/form-data": components["schemas"]["Lease"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Lease"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMeetingList"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Meeting"];
+                "application/x-www-form-urlencoded": components["schemas"]["Meeting"];
+                "multipart/form-data": components["schemas"]["Meeting"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this meeting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this meeting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Meeting"];
+                "application/x-www-form-urlencoded": components["schemas"]["Meeting"];
+                "multipart/form-data": components["schemas"]["Meeting"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this meeting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_meetings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this meeting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMeeting"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMeeting"];
+                "multipart/form-data": components["schemas"]["PatchedMeeting"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_staff_meetings_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this meeting. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Meeting"];
+                "application/x-www-form-urlencoded": components["schemas"]["Meeting"];
+                "multipart/form-data": components["schemas"]["Meeting"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMessageTemplateList"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["MessageTemplate"];
+                "multipart/form-data": components["schemas"]["MessageTemplate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplate"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this message template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplate"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this message template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["MessageTemplate"];
+                "multipart/form-data": components["schemas"]["MessageTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplate"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this message template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_message_templates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this message template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMessageTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMessageTemplate"];
+                "multipart/form-data": components["schemas"]["PatchedMessageTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplate"];
+                };
+            };
+        };
+    };
+    v1_staff_message_templates_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this message template. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["MessageTemplate"];
+                "multipart/form-data": components["schemas"]["MessageTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageTemplate"];
+                };
+            };
+        };
+    };
     v1_staff_milestones_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6203,11 +17440,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_milestones_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this milestone. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Milestone"];
+                "application/x-www-form-urlencoded": components["schemas"]["Milestone"];
+                "multipart/form-data": components["schemas"]["Milestone"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestone"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedNotificationList"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["Notification"];
+                "application/x-www-form-urlencoded": components["schemas"]["Notification"];
+                "multipart/form-data": components["schemas"]["Notification"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this notification. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this notification. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["Notification"];
+                "application/x-www-form-urlencoded": components["schemas"]["Notification"];
+                "multipart/form-data": components["schemas"]["Notification"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this notification. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_notifications_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this notification. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotification"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedNotification"];
+                "multipart/form-data": components["schemas"]["PatchedNotification"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
+    v1_staff_notifications_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this notification. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["Notification"];
+                "application/x-www-form-urlencoded": components["schemas"]["Notification"];
+                "multipart/form-data": components["schemas"]["Notification"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notification"];
+                };
+            };
+        };
+    };
     v1_staff_obligations_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6349,11 +17796,87 @@ export interface operations {
             };
         };
     };
+    v1_staff_obligations_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this reporting obligation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportingObligation"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportingObligation"];
+                "multipart/form-data": components["schemas"]["ReportingObligation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportingObligation"];
+                };
+            };
+        };
+    };
+    v1_staff_obligations_generate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportingObligation"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportingObligation"];
+                "multipart/form-data": components["schemas"]["ReportingObligation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportingObligation"];
+                };
+            };
+        };
+    };
+    v1_staff_obligations_summary_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportingObligation"];
+                };
+            };
+        };
+    };
     v1_staff_parcels_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6495,11 +18018,43 @@ export interface operations {
             };
         };
     };
+    v1_staff_parcels_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this parcel. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Parcel"];
+                "application/x-www-form-urlencoded": components["schemas"]["Parcel"];
+                "multipart/form-data": components["schemas"]["Parcel"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Parcel"];
+                };
+            };
+        };
+    };
     v1_staff_parties_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6641,11 +18196,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_parties_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this register party. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterParty"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterParty"];
+                "multipart/form-data": components["schemas"]["RegisterParty"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegisterParty"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPaymentBatchList"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentBatch"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentBatch"];
+                "multipart/form-data": components["schemas"]["PaymentBatch"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentBatch"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment batch. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentBatch"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment batch. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentBatch"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentBatch"];
+                "multipart/form-data": components["schemas"]["PaymentBatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentBatch"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment batch. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_payment_batches_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment batch. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPaymentBatch"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPaymentBatch"];
+                "multipart/form-data": components["schemas"]["PatchedPaymentBatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentBatch"];
+                };
+            };
+        };
+    };
+    v1_staff_payment_batches_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment batch. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentBatch"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentBatch"];
+                "multipart/form-data": components["schemas"]["PaymentBatch"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentBatch"];
+                };
+            };
+        };
+    };
     v1_staff_payments_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6787,11 +18552,152 @@ export interface operations {
             };
         };
     };
+    v1_staff_payments_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment instruction. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentInstruction"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentInstruction"];
+                "multipart/form-data": components["schemas"]["PaymentInstruction"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
+    v1_staff_payments_reverse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment instruction. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentInstruction"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentInstruction"];
+                "multipart/form-data": components["schemas"]["PaymentInstruction"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
+    v1_staff_payments_send_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment instruction. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentInstruction"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentInstruction"];
+                "multipart/form-data": components["schemas"]["PaymentInstruction"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
+    v1_staff_payments_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this payment instruction. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentInstruction"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentInstruction"];
+                "multipart/form-data": components["schemas"]["PaymentInstruction"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
+    v1_staff_payments_batch_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentInstruction"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentInstruction"];
+                "multipart/form-data": components["schemas"]["PaymentInstruction"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
     v1_staff_plot_allocations_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -6933,11 +18839,43 @@ export interface operations {
             };
         };
     };
+    v1_staff_plot_allocations_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this plot allocation. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlotAllocation"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlotAllocation"];
+                "multipart/form-data": components["schemas"]["PlotAllocation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlotAllocation"];
+                };
+            };
+        };
+    };
     v1_staff_plots_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7079,11 +19017,221 @@ export interface operations {
             };
         };
     };
+    v1_staff_plots_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this plot. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Plot"];
+                "application/x-www-form-urlencoded": components["schemas"]["Plot"];
+                "multipart/form-data": components["schemas"]["Plot"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plot"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProjectList"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Project"];
+                "application/x-www-form-urlencoded": components["schemas"]["Project"];
+                "multipart/form-data": components["schemas"]["Project"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Project"];
+                "application/x-www-form-urlencoded": components["schemas"]["Project"];
+                "multipart/form-data": components["schemas"]["Project"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_projects_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProject"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedProject"];
+                "multipart/form-data": components["schemas"]["PatchedProject"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
+    v1_staff_projects_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this project. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Project"];
+                "application/x-www-form-urlencoded": components["schemas"]["Project"];
+                "multipart/form-data": components["schemas"]["Project"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
     v1_staff_purchase_orders_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7225,11 +19373,399 @@ export interface operations {
             };
         };
     };
+    v1_staff_purchase_orders_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase order. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurchaseOrder"];
+                "application/x-www-form-urlencoded": components["schemas"]["PurchaseOrder"];
+                "multipart/form-data": components["schemas"]["PurchaseOrder"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseOrder"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPurchaseRequestList"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurchaseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PurchaseRequest"];
+                "multipart/form-data": components["schemas"]["PurchaseRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurchaseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PurchaseRequest"];
+                "multipart/form-data": components["schemas"]["PurchaseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_purchase_requests_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPurchaseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPurchaseRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPurchaseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_purchase_requests_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this purchase request. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurchaseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PurchaseRequest"];
+                "multipart/form-data": components["schemas"]["PurchaseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurchaseRequest"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRegionList"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Region"];
+                "application/x-www-form-urlencoded": components["schemas"]["Region"];
+                "multipart/form-data": components["schemas"]["Region"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Region"];
+                "application/x-www-form-urlencoded": components["schemas"]["Region"];
+                "multipart/form-data": components["schemas"]["Region"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_regions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRegion"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedRegion"];
+                "multipart/form-data": components["schemas"]["PatchedRegion"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"];
+                };
+            };
+        };
+    };
+    v1_staff_regions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Region"];
+                "application/x-www-form-urlencoded": components["schemas"]["Region"];
+                "multipart/form-data": components["schemas"]["Region"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Region"];
+                };
+            };
+        };
+    };
     v1_staff_report_drafts_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7371,11 +19907,124 @@ export interface operations {
             };
         };
     };
+    v1_staff_report_drafts_send_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this report draft. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDraft"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportDraft"];
+                "multipart/form-data": components["schemas"]["ReportDraft"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDraft"];
+                };
+            };
+        };
+    };
+    v1_staff_report_drafts_sign_off_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this report draft. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDraft"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportDraft"];
+                "multipart/form-data": components["schemas"]["ReportDraft"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDraft"];
+                };
+            };
+        };
+    };
+    v1_staff_report_drafts_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this report draft. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDraft"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportDraft"];
+                "multipart/form-data": components["schemas"]["ReportDraft"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDraft"];
+                };
+            };
+        };
+    };
+    v1_staff_report_drafts_generate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDraft"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportDraft"];
+                "multipart/form-data": components["schemas"]["ReportDraft"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDraft"];
+                };
+            };
+        };
+    };
     v1_staff_risks_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7517,11 +20166,605 @@ export interface operations {
             };
         };
     };
+    v1_staff_risks_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this risk. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Risk"];
+                "application/x-www-form-urlencoded": components["schemas"]["Risk"];
+                "multipart/form-data": components["schemas"]["Risk"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Risk"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSaleList"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Sale"];
+                "application/x-www-form-urlencoded": components["schemas"]["Sale"];
+                "multipart/form-data": components["schemas"]["Sale"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this sale. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this sale. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Sale"];
+                "application/x-www-form-urlencoded": components["schemas"]["Sale"];
+                "multipart/form-data": components["schemas"]["Sale"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this sale. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_sales_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this sale. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSale"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSale"];
+                "multipart/form-data": components["schemas"]["PatchedSale"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+        };
+    };
+    v1_staff_sales_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this sale. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Sale"];
+                "application/x-www-form-urlencoded": components["schemas"]["Sale"];
+                "multipart/form-data": components["schemas"]["Sale"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSeasonCropList"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeasonCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["SeasonCrop"];
+                "multipart/form-data": components["schemas"]["SeasonCrop"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeasonCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["SeasonCrop"];
+                "multipart/form-data": components["schemas"]["SeasonCrop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_season_crops_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSeasonCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSeasonCrop"];
+                "multipart/form-data": components["schemas"]["PatchedSeasonCrop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_expand_calendar_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeasonCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["SeasonCrop"];
+                "multipart/form-data": components["schemas"]["SeasonCrop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_season_crops_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season crop. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeasonCrop"];
+                "application/x-www-form-urlencoded": components["schemas"]["SeasonCrop"];
+                "multipart/form-data": components["schemas"]["SeasonCrop"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonCrop"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSeasonList"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Season"];
+                "application/x-www-form-urlencoded": components["schemas"]["Season"];
+                "multipart/form-data": components["schemas"]["Season"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Season"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Season"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Season"];
+                "application/x-www-form-urlencoded": components["schemas"]["Season"];
+                "multipart/form-data": components["schemas"]["Season"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Season"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_seasons_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSeason"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSeason"];
+                "multipart/form-data": components["schemas"]["PatchedSeason"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Season"];
+                };
+            };
+        };
+    };
+    v1_staff_seasons_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this season. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Season"];
+                "application/x-www-form-urlencoded": components["schemas"]["Season"];
+                "multipart/form-data": components["schemas"]["Season"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Season"];
+                };
+            };
+        };
+    };
     v1_staff_settlements_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7663,11 +20906,904 @@ export interface operations {
             };
         };
     };
+    v1_staff_settlements_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this settlement. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Settlement"];
+                "application/x-www-form-urlencoded": components["schemas"]["Settlement"];
+                "multipart/form-data": components["schemas"]["Settlement"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settlement"];
+                };
+            };
+        };
+    };
+    v1_staff_settlements_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this settlement. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Settlement"];
+                "application/x-www-form-urlencoded": components["schemas"]["Settlement"];
+                "multipart/form-data": components["schemas"]["Settlement"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settlement"];
+                };
+            };
+        };
+    };
+    v1_staff_settlements_compute_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Settlement"];
+                "application/x-www-form-urlencoded": components["schemas"]["Settlement"];
+                "multipart/form-data": components["schemas"]["Settlement"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settlement"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSiteList"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Site"];
+                "application/x-www-form-urlencoded": components["schemas"]["Site"];
+                "multipart/form-data": components["schemas"]["Site"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this site. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this site. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Site"];
+                "application/x-www-form-urlencoded": components["schemas"]["Site"];
+                "multipart/form-data": components["schemas"]["Site"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this site. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_sites_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this site. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSite"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSite"];
+                "multipart/form-data": components["schemas"]["PatchedSite"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_staff_sites_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this site. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Site"];
+                "application/x-www-form-urlencoded": components["schemas"]["Site"];
+                "multipart/form-data": components["schemas"]["Site"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStaffUserList"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffUser"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffUser"];
+                "multipart/form-data": components["schemas"]["StaffUser"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this staff user. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this staff user. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffUser"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffUser"];
+                "multipart/form-data": components["schemas"]["StaffUser"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this staff user. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_staff_users_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this staff user. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStaffUser"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedStaffUser"];
+                "multipart/form-data": components["schemas"]["PatchedStaffUser"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_staff_staff_users_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this staff user. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffUser"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffUser"];
+                "multipart/form-data": components["schemas"]["StaffUser"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUser"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStatementLineList"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["StatementLine"];
+                "multipart/form-data": components["schemas"]["StatementLine"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementLine"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this statement line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementLine"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this statement line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["StatementLine"];
+                "multipart/form-data": components["schemas"]["StatementLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementLine"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this statement line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_statement_lines_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this statement line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStatementLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedStatementLine"];
+                "multipart/form-data": components["schemas"]["PatchedStatementLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementLine"];
+                };
+            };
+        };
+    };
+    v1_staff_statement_lines_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this statement line. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementLine"];
+                "application/x-www-form-urlencoded": components["schemas"]["StatementLine"];
+                "multipart/form-data": components["schemas"]["StatementLine"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementLine"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStoreList"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Store"];
+                "application/x-www-form-urlencoded": components["schemas"]["Store"];
+                "multipart/form-data": components["schemas"]["Store"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Store"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this store. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Store"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this store. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Store"];
+                "application/x-www-form-urlencoded": components["schemas"]["Store"];
+                "multipart/form-data": components["schemas"]["Store"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Store"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this store. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_stores_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this store. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStore"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedStore"];
+                "multipart/form-data": components["schemas"]["PatchedStore"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Store"];
+                };
+            };
+        };
+    };
+    v1_staff_stores_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this store. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Store"];
+                "application/x-www-form-urlencoded": components["schemas"]["Store"];
+                "multipart/form-data": components["schemas"]["Store"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Store"];
+                };
+            };
+        };
+    };
+    v1_staff_submission_answers_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSubmissionAnswerList"];
+                };
+            };
+        };
+    };
+    v1_staff_submission_answers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this submission answer. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionAnswer"];
+                };
+            };
+        };
+    };
+    v1_staff_submission_media_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSubmissionMediaList"];
+                };
+            };
+        };
+    };
+    v1_staff_submission_media_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this submission media. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionMedia"];
+                };
+            };
+        };
+    };
     v1_staff_submissions_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7809,11 +21945,117 @@ export interface operations {
             };
         };
     };
+    v1_staff_submissions_accept_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this submission. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Submission"];
+                "application/x-www-form-urlencoded": components["schemas"]["Submission"];
+                "multipart/form-data": components["schemas"]["Submission"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Submission"];
+                };
+            };
+        };
+    };
+    v1_staff_submissions_query_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this submission. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Submission"];
+                "application/x-www-form-urlencoded": components["schemas"]["Submission"];
+                "multipart/form-data": components["schemas"]["Submission"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Submission"];
+                };
+            };
+        };
+    };
+    v1_staff_submissions_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this submission. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Submission"];
+                "application/x-www-form-urlencoded": components["schemas"]["Submission"];
+                "multipart/form-data": components["schemas"]["Submission"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Submission"];
+                };
+            };
+        };
+    };
+    v1_staff_sync_health_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     v1_staff_tasks_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -7955,11 +22197,43 @@ export interface operations {
             };
         };
     };
+    v1_staff_tasks_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this task. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Task"];
+                "application/x-www-form-urlencoded": components["schemas"]["Task"];
+                "multipart/form-data": components["schemas"]["Task"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
+                };
+            };
+        };
+    };
     v1_staff_training_events_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -8101,11 +22375,249 @@ export interface operations {
             };
         };
     };
+    v1_staff_training_events_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this training event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrainingEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrainingEvent"];
+                "multipart/form-data": components["schemas"]["TrainingEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_training_events_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this training event. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrainingEvent"];
+                "application/x-www-form-urlencoded": components["schemas"]["TrainingEvent"];
+                "multipart/form-data": components["schemas"]["TrainingEvent"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingEvent"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedWorkplanItemList"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkplanItem"];
+                "application/x-www-form-urlencoded": components["schemas"]["WorkplanItem"];
+                "multipart/form-data": components["schemas"]["WorkplanItem"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkplanItem"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this workplan item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkplanItem"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this workplan item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkplanItem"];
+                "application/x-www-form-urlencoded": components["schemas"]["WorkplanItem"];
+                "multipart/form-data": components["schemas"]["WorkplanItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkplanItem"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this workplan item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_staff_workplan_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this workplan item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedWorkplanItem"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedWorkplanItem"];
+                "multipart/form-data": components["schemas"]["PatchedWorkplanItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkplanItem"];
+                };
+            };
+        };
+    };
+    v1_staff_workplan_items_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A UUID string identifying this workplan item. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkplanItem"];
+                "application/x-www-form-urlencoded": components["schemas"]["WorkplanItem"];
+                "multipart/form-data": components["schemas"]["WorkplanItem"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkplanItem"];
+                };
+            };
+        };
+    };
     v1_staff_youths_list: {
         parameters: {
             query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
                 /** @description A page number within the paginated result set. */
                 page?: number;
+                /** @description A search term. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -8247,25 +22759,305 @@ export interface operations {
             };
         };
     };
-    v1_youth_submissions_list: {
+    v1_staff_youths_transition_create: {
         parameters: {
-            query?: {
-                /** @description A page number within the paginated result set. */
-                page?: number;
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @description A UUID string identifying this youth. */
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Youth"];
+                "application/x-www-form-urlencoded": components["schemas"]["Youth"];
+                "multipart/form-data": components["schemas"]["Youth"];
+            };
+        };
         responses: {
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedSubmissionList"];
+                    "application/json": components["schemas"]["Youth"];
                 };
+            };
+        };
+    };
+    v1_webhooks_mpesa_b2c_result_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_webhooks_mpesa_timeout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_webhooks_mpesa_transactions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_webhooks_mpesa_transactions_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_webhooks_sms_delivery_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_webhooks_ussd_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_auth_token_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_config_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_forms_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_media_complete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_media_init_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_obligations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_submissions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -8276,21 +23068,52 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Submission"];
-                "application/x-www-form-urlencoded": components["schemas"]["Submission"];
-                "multipart/form-data": components["schemas"]["Submission"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            201: {
+            /** @description No response body */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["Submission"];
+                content?: never;
+            };
+        };
+    };
+    v1_youth_submissions_media_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
                 };
+                content?: never;
+            };
+        };
+    };
+    v1_youth_sync_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
