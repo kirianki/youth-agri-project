@@ -1,0 +1,33 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Android
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/.gradle/
+android/local.properties
+android/key.properties
+
+# iOS (not a build target for this app, kept out of the repo)
+ios/
+
+# Secrets and local config
+.env
+.env.local
+*.keystore
+*.jks
+
+# Hive local data (never committed)
+*.hive
+*.lock

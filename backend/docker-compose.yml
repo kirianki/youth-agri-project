@@ -1,0 +1,114 @@
+# Youth Agriculture Project — Docker Compose (PostgreSQL 16 + Redis + Django)
+#
+# Usage:
+#   cp .env.example .env   # then fill in the secrets (see README, "Run with Docker")
+#   docker compose up --build -d
+#
+# All secrets come from .env — nothing secret is hardcoded here. The db
+# service fails fast if POSTGRES_PASSWORD is not set in .env.
+# The web/worker/beat services run config.settings.prod, which itself fails
+# fast without DJANGO_SECRET_KEY, DATABASE_URL and FIELD_ENCRYPTION_KEY.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-youth_agri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-youth_agri}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-youth_agri} -d ${POSTGRES_DB:-youth_agri}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://${POSTGRES_USER:-youth_agri}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-youth_agri}
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "1"
+      RUN_COLLECTSTATIC: "1"
+    command: ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]
+    volumes:
+      - staticfiles:/app/staticfiles
+      - media:/app/media
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/api/schema/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  worker:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://${POSTGRES_USER:-youth_agri}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-youth_agri}
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "0"
+      RUN_COLLECTSTATIC: "0"
+    command: ["celery", "-A", "config", "worker", "-l", "info"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  beat:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://${POSTGRES_USER:-youth_agri}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-youth_agri}
+      REDIS_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "0"
+      RUN_COLLECTSTATIC: "0"
+    command: ["celery", "-A", "config", "beat", "-l", "info", "--schedule", "/app/celerybeat/celerybeat-schedule"]
+    volumes:
+      - beatdata:/app/celerybeat
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  staticfiles:
+  media:
+  beatdata:

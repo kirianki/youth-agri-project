@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+.env
+.git/
+.gitignore
+.pytest_cache/
+media/
+staticfiles/
+celerybeat-schedule
+*.egg-info/
